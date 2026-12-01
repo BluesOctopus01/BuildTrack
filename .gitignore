@@ -1,0 +1,46 @@
+# Compilation .NET
+[Bb]in/
+[Oo]bj/
+artifacts/
+.msbuild/
+*.binlog
+
+# Paquets NuGet générés
+*.nupkg
+*.snupkg
+
+# Tests et couverture
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+*.coveragexml
+coverage.json
+coverage.info
+coverage.cobertura.xml
+coverage.opencover.xml
+
+# État local des IDE
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.DotSettings.user
+.idea/**/workspace.xml
+.idea/**/shelf/
+
+# Configuration et secrets locaux
+.env
+.env.*
+!.env.example
+!.env.*.example
+appsettings.Local.json
+*.pfx
+*.p12
+*.pubxml.user
+
+# Système et journaux
+.DS_Store
+Thumbs.db
+*.log
