@@ -147,6 +147,20 @@ Classe les remarques selon trois catégories :
 
 Explique les problèmes sans réécrire automatiquement mon code.
 
+### Code Review Rules
+
+Lors des revues de Pull Requests :
+
+- Signaler les violations des règles métier pouvant rendre les données incohérentes, notamment les dates, les statuts et les transitions d'état des chantiers.
+- Identifier les erreurs fonctionnelles, les risques de sécurité et les problèmes susceptibles de provoquer des exceptions ou des pertes de données.
+- Expliquer la cause et les conséquences de chaque problème dans une démarche pédagogique.
+
+Rédiger les commentaires en français.
+
+Privilégier les explications et les pistes de correction plutôt que les solutions complètes.
+
+Ne pas demander l'introduction d'une architecture complexe qui ne correspond pas encore à la phase actuelle du projet.
+
 ## 10. Communication
 
 - Communique en français.
