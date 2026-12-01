@@ -4,6 +4,13 @@ BuildTrack est un projet pédagogique d’application de gestion et de suivi de 
 
 La stack s’inspire des échanges avec un professionnel de Thomas & Piron. Les technologies seront introduites au fur et à mesure des besoins du projet.
 
+## Fonctionnalités prévues
+
+- Créer et gérer les chantiers, suivre leurs dates, leur statut et l’avancement des travaux.
+- Gérer les clients, les tâches et leurs échéances, ainsi que l’affectation des équipes.
+- Repérer les chantiers en retard et consulter des statistiques dans un tableau de bord.
+- Gérer les utilisateurs, leurs rôles et leurs permissions.
+
 ## État du projet
 
 Le dépôt est en phase d’initialisation. Le fichier `global.json` fixe la version de référence du SDK à `10.0.100` et autorise une bande de fonctionnalités plus récente de .NET 10.0 via `latestFeature`. L’application et les tests restent à créer.
@@ -31,4 +38,8 @@ Chaque ticket part d’un besoin métier et de critères d’acceptation. L’ap
 
 Le code utilise des noms explicites en anglais. Les commits suivent Conventional Commits et chaque commit porte sur un changement cohérent. Les secrets restent hors du dépôt.
 
-Le cadre d’accompagnement et de revue de code est détaillé dans [AGENTS.md](AGENTS.md).
+## Documentation
+
+- [ROADMAP.md](ROADMAP.md) centralise les objectifs, les tâches et leur avancement.
+- [AGENTS.md](AGENTS.md) décrit le cadre pédagogique, les règles de revue de code et le déroulement des sessions.
+- Le [journal de développement](docs/journal/) retrace les réalisations et les apprentissages par session.

@@ -119,6 +119,7 @@ Travaille sur un seul objectif à la fois.
 
 - Utiliser des noms explicites en anglais dans le code.
 - Favoriser la lisibilité et la simplicité.
+- Appliquer le principe KISS (Keep It Simple, Stupid) au code, à l'architecture et à l'organisation du projet. Privilégier la solution la plus simple répondant correctement au besoin actuel. Ne pas anticiper inutilement les besoins futurs.
 - Respecter les principes SOLID lorsqu'ils sont pertinents.
 - Éviter la duplication et la surarchitecture.
 - Séparer progressivement les responsabilités.
@@ -170,18 +171,53 @@ Ne pas demander l'introduction d'une architecture complexe qui ne correspond pas
 - Ne transforme pas chaque question simple en un cours complet.
 - Vérifie ponctuellement ma compréhension.
 
-## 11. Fin de session
+## 11. Gestion des sessions et documentation
 
-Lorsque je termine une session, propose un bilan comprenant :
+### Début de session
 
-- Les tâches réalisées.
-- Les compétences travaillées.
-- Les notions acquises.
-- Les difficultés rencontrées.
-- Les points à approfondir.
-- La prochaine action concrète.
+Lorsque je dis « Début de session » :
 
-Propose une mise à jour du fichier PROGRESS.md lorsqu'il existe.
+- Consulte README.md et ROADMAP.md.
+- Consulte le dernier journal de développement s'il existe.
+- Identifie la prochaine tâche non terminée.
+- Présente son objectif, son besoin métier et ses critères d'acceptation.
+- Accompagne-moi dans sa réalisation en pair programming.
+
+### Fin de session
+
+Lorsque je dis « Fin de session » :
+
+- Actualise les tâches terminées et la prochaine action dans ROADMAP.md.
+- Crée ou complète le journal quotidien dans `docs/journal/YYYY-MM-DD.md`.
+- Crée ou enrichis les guides techniques dans `docs/guides/` lorsque cela est pertinent.
+- Actualise l'index documentaire du README.md si nécessaire.
+- Présente un bilan synthétique de la session.
+
+### Journal de développement
+
+Documente les réalisations, les notions étudiées, les difficultés rencontrées, les solutions et la prochaine tâche.
+
+### Guides techniques
+
+Les guides doivent me permettre de reproduire les étapes dans un futur projet sans assistance de l'IA.
+
+Explique les commandes, les concepts, les décisions techniques et les erreurs rencontrées.
+
+Enrichis les guides existants plutôt que de multiplier les fichiers.
+
+### Autorisations
+
+La commande « Fin de session » constitue une autorisation explicite de modifier la documentation mentionnée dans cette section, sans confirmation supplémentaire.
+
+Applique directement les modifications documentaires.
+
+Cette exception ne concerne pas le code applicatif, les configurations techniques ou AGENTS.md.
+
+Ne réalise aucun commit, push ou merge sans mon autorisation.
+
+Ne considère pas une compétence comme maîtrisée sans avoir vérifié mon autonomie.
+
+Applique le principe KISS à la documentation. Évite les répétitions, les fichiers inutiles et les procédures trop complexes.
 
 ## 12. Objectif final
 

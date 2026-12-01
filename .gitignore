@@ -1,15 +1,24 @@
-# Compilation .NET
+# ==========================================
+# .NET - Build
+# ==========================================
+
 [Bb]in/
 [Oo]bj/
 artifacts/
 .msbuild/
 *.binlog
 
-# Paquets NuGet générés
+# ==========================================
+# NuGet
+# ==========================================
+
 *.nupkg
 *.snupkg
 
-# Tests et couverture
+# ==========================================
+# Tests and coverage
+# ==========================================
+
 [Tt]est[Rr]esults/
 *.trx
 *.coverage
@@ -18,8 +27,24 @@ coverage.json
 coverage.info
 coverage.cobertura.xml
 coverage.opencover.xml
+coverage/
 
-# État local des IDE
+# ==========================================
+# Frontend - Node.js / React / TypeScript
+# ==========================================
+
+node_modules/
+dist/
+.vite/
+.npm/
+.pnpm-store/
+.eslintcache
+*.tsbuildinfo
+
+# ==========================================
+# IDE - Visual Studio / VS Code / Rider
+# ==========================================
+
 .vs/
 *.suo
 *.user
@@ -27,20 +52,45 @@ coverage.opencover.xml
 *.sln.docstates
 *.rsuser
 *.DotSettings.user
+
+.history/
+
 .idea/**/workspace.xml
 .idea/**/shelf/
 
-# Configuration et secrets locaux
+# ==========================================
+# Environment and local secrets
+# ==========================================
+
 .env
 .env.*
 !.env.example
 !.env.*.example
+
 appsettings.Local.json
+appsettings.*.Local.json
+
 *.pfx
 *.p12
 *.pubxml.user
 
-# Système et journaux
+# ==========================================
+# Local database files
+# ==========================================
+
+*.mdf
+*.ldf
+
+# ==========================================
+# Operating systems
+# ==========================================
+
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Logs
+# ==========================================
+
 *.log
