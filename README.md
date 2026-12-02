@@ -43,3 +43,4 @@ Le code utilise des noms explicites en anglais. Les commits suivent Conventional
 - [ROADMAP.md](ROADMAP.md) centralise les objectifs, les tâches et leur avancement.
 - [AGENTS.md](AGENTS.md) décrit le cadre pédagogique, les règles de revue de code et le déroulement des sessions.
 - Le [journal de développement](docs/journal/) retrace les réalisations et les apprentissages par session.
+- L’[analyse métier](docs/domain-analysis.md) présente le périmètre par acteur et par version, puis détaille la V0.
