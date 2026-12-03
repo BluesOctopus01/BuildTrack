@@ -83,6 +83,12 @@ Centraliser la gestion de chantier dans une application, disponible à chaque ni
 
 ## 3. Entités métier (V0 uniquement)
 
+Client : Commanditaire des travaux
+Employee : Représente un membre du personnel de l'entreprise
+ConstructionSite : Représente le chantier suivi
+EmployeeRole : Représente les rôles aux seins de l'entreprises (SiteManager, TeamLeader, Worker)
+Team : Equipe affecté au chantier
+
 ## 4. Propriétés et types (V0 uniquement)
 
 ## 5. Relations et cardinalités (V0 uniquement)
