@@ -60,13 +60,13 @@ Objectif : disposer d'un environnement de développement opérationnel.
 
 ## Phase 1 — C# et logique métier
 
-**Statut : à faire**
+**Statut : en cours**
 
 Objectif : consolider les connaissances C# et découvrir LINQ à travers une application métier simple.
 
 ### Fonctionnalités
 
-- [ ] Analyser le besoin métier.
+- [x] Analyser le besoin métier et délimiter le périmètre fonctionnel de la V0.
 - [ ] Créer la solution et le premier projet .NET.
 - [ ] Modéliser l'entité ConstructionSite.
 - [ ] Définir les statuts et les règles métier.
@@ -329,9 +329,9 @@ Objectif : vérifier la capacité à travailler comme développeur junior avec u
 
 ## Suivi actuel
 
-- Phase actuelle : Phase 0.
-- Prochaine phase : Phase 1.
-- Prochaine tâche : vérifier si la branche de test `test/codex-review` existe encore sur GitHub et la nettoyer si nécessaire, puis analyser le besoin métier des chantiers.
+- Phase actuelle : Phase 1, avec la vérification de la branche distante de test encore ouverte en phase 0.
+- Prochaine phase : Phase 2.
+- Prochaine tâche : formaliser dans `docs/domain-analysis.md` les règles V0 de programmation, de démarrage, de fin et de retard, puis les vérifier avec quelques scénarios concrets.
 
 ## Gestion de la roadmap
 

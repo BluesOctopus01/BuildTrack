@@ -2,7 +2,7 @@
 
 BuildTrack est un projet pédagogique d’application de gestion et de suivi de chantiers. Son objectif est de développer les compétences nécessaires pour rejoindre une entreprise en 2027 comme développeur full stack junior, avec une spécialisation backend en C# et .NET.
 
-La stack s’inspire des échanges avec un professionnel de Thomas & Piron. Les technologies seront introduites au fur et à mesure des besoins du projet.
+La stack s’inspire des échanges avec un professionnel avec une entreprise. Les technologies seront introduites au fur et à mesure des besoins du projet.
 
 ## Fonctionnalités prévues
 
@@ -23,14 +23,14 @@ dotnet --version
 
 ## Stack cible
 
-| Domaine | Technologies et approches |
-| --- | --- |
-| Backend | C#, .NET 10, ASP.NET Core Web API |
-| Persistance | Entity Framework Core, Microsoft SQL Server |
-| Architecture | Clean Architecture, DDD léger |
-| Frontend | React, TypeScript |
-| Tests | xUnit |
-| Versionnement et CI/CD | Git, GitHub, Azure DevOps |
+| Domaine                | Technologies et approches                   |
+| ---------------------- | ------------------------------------------- |
+| Backend                | C#, .NET 10, ASP.NET Core Web API           |
+| Persistance            | Entity Framework Core, Microsoft SQL Server |
+| Architecture           | Clean Architecture, DDD léger               |
+| Frontend               | React, TypeScript                           |
+| Tests                  | xUnit                                       |
+| Versionnement et CI/CD | Git, GitHub, Azure DevOps                   |
 
 ## Démarche de développement
 
@@ -43,3 +43,4 @@ Le code utilise des noms explicites en anglais. Les commits suivent Conventional
 - [ROADMAP.md](ROADMAP.md) centralise les objectifs, les tâches et leur avancement.
 - [AGENTS.md](AGENTS.md) décrit le cadre pédagogique, les règles de revue de code et le déroulement des sessions.
 - Le [journal de développement](docs/journal/) retrace les réalisations et les apprentissages par session.
+- L’[analyse métier](docs/domain-analysis.md) présente le périmètre par acteur et par version, puis détaille la V0.
