@@ -86,10 +86,58 @@ Centraliser la gestion de chantier dans une application, disponible à chaque ni
 Client : Commanditaire des travaux
 Employee : Représente un membre du personnel de l'entreprise
 ConstructionSite : Représente le chantier suivi
-EmployeeRole : Représente les rôles aux seins de l'entreprises (SiteManager, TeamLeader, Worker)
 Team : Equipe affecté au chantier
 
+Enumération
+EmployeeRole : Représente les rôles aux seins de l'entreprises (SiteManager, TeamLeader, Worker)
+ConstructionSiteStatus : Représente le status actuel du chantier (Pending, Started, LateStart, Late, Draft)
+
 ## 4. Propriétés et types (V0 uniquement)
+
+### Client
+
+| Propriété   | Type C# | Obligatoire | Défaut | Description        |
+| ----------- | ------- | ----------- | ------ | ------------------ |
+| Id          | int     | oui         | -      | identifiant unique |
+| Name        | string  | oui         | -      | nom                |
+| FirstName   | string  | oui         | -      | prénom             |
+| PhoneNumber | string  | oui         | -      | num téléphone      |
+| Mail        | string  | oui         | -      | Email              |
+| Compagny    | string  | non         | -      | Société            |
+| Note        | string? | non         | -      | Note secondaire    |
+
+### Employee
+
+| Propriété   | Type C# | Obligatoire | Défaut | Description          |
+| ----------- | ------- | ----------- | ------ | -------------------- |
+| Id          | int     | oui         | -      | identifiant unique   |
+| Name        | string  | oui         | -      | nom                  |
+| FirstName   | string  | oui         | -      | prénom               |
+| PhoneNumber | string  | oui         | -      | num téléphone        |
+| Mail        | string  | oui         | -      | Email                |
+| IsActive    | bool    | oui         | true   | Employé actif ou non |
+
+### Team
+
+| Propriété | Type C# | Obligatoire | Défaut | Description          |
+| --------- | ------- | ----------- | ------ | -------------------- |
+| Id        | int     | oui         | -      | identifiant unique   |
+| Name      | string  | non         | -      | nom d'équipe         |
+| IsActive  | bool    | oui         | true   | Activité de l'équipe |
+
+### ConstructionSite
+
+| Propriété         | Type C#                | Obligatoire | Défaut  | Description                      |
+| ----------------- | ---------------------- | ----------- | ------- | -------------------------------- |
+| Id                | int                    | oui         | -       | identifiant unique               |
+| Name              | string                 | oui         | -       | nom                              |
+| Note              | string?                | non         | -       | Note secondaire                  |
+| Status            | ConstructionSiteStatus | oui         | 'Draft' | Status actuel du chantier        |
+| StartDatePlanned  | DateOnly               | oui         | -       | Date Prévue de debut de chantier |
+| StartDate         | DateOnly?               | non         | now     | Date de debut de chantier        |
+| FinishDatePlanned | DateOnly               | oui         | -       | Date Prévue de fin de chantier   |
+| FinishDate        | DateOnly?               | non         | now     | Date de fin de chantier          |
+| SiteManager       | SiteManager            | oui         | -       | Employé qui gère le chantier     |
 
 ## 5. Relations et cardinalités (V0 uniquement)
 
