@@ -331,7 +331,9 @@ Objectif : vérifier la capacité à travailler comme développeur junior avec u
 
 - Phase actuelle : Phase 1, avec la vérification de la branche distante de test encore ouverte en phase 0.
 - Prochaine phase : Phase 2.
-- Prochaine tâche : formaliser dans `docs/domain-analysis.md` les règles V0 de programmation, de démarrage, de fin et de retard, puis les vérifier avec quelques scénarios concrets.
+- Dernier avancement : première description des entités, de leurs propriétés et des statuts dans [l’analyse métier](docs/domain-analysis.md). La gestion des équipes est repérée en V2.
+- Prochaine tâche : préciser dans l’analyse métier les champs et les conditions de passage de Brouillon à Programmé, puis vérifier cette règle sur un chantier complet et un chantier auquel il manque une donnée obligatoire.
+- Ensuite, formaliser les règles de démarrage, de fin et de retard avec des scénarios datés.
 
 ## Gestion de la roadmap
 
