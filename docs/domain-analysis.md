@@ -4,28 +4,25 @@
 
 ### Contexte
 
-Une entreprise familiale commence à multiplier ses équipes et ses chantiers, et à besoin de plus de structure.
+Une entreprise familiale gère de plus en plus d’équipes et de chantiers. Elle a besoin de mieux structurer son suivi.
 
-### Problématique actuelle
+### Problèmes actuels
 
-- Les chantiers se mutiplient et le suivi devient difficile, certains chantiers sont confondus et certain rdv sont oubliés.
-- L'agenda est trop chargé, la mauvaise organisation rends difficile le bon acheminement des marchandises.
+- Le suivi devient difficile. Certains chantiers sont confondus et des rendez-vous sont oubliés.
+- L’agenda chargé complique l’organisation des livraisons.
 - Le travail sur chantier est mal estimé.
-- Le chef de chantier aimerait gérer plus efficacement ses équipes pour remplacer les ouvriers malades lors de grosses journé.
-- Les ouvriers se trompe de chantier, manque d'information clair.
+- Le chef de chantier peine à remplacer un ouvrier absent lors des journées chargées.
+- Les ouvriers se trompent parfois de chantier faute d’informations claires.
 
-### Objectif de l'application
+### Objectif de l’application
 
-```
-Centraliser la gestion de chantier dans une application, disponible à chaque niveau (`Entrepreneur`,`Chef de chantier`, `Chef d'équipe`,`Ouvrier`) et adapter à l'utilisation de chacun.
-```
+Centraliser le suivi des chantiers et présenter à chaque acteur les informations dont il a besoin dans son rôle.
 
-### Bénéfices attendu
+### Bénéfices attendus
 
-- Meilleurs gestion de chantier
-- Moins de retard car communication plus clair.
-- Plus de compréhension à tout les niveaux.
-- Gain de temps sur la gestion.
+- Simplifier la gestion des chantiers et gagner du temps.
+- Réduire les retards grâce à une communication plus claire.
+- Mieux partager les informations entre les acteurs.
 
 ## 2. Périmètre fonctionnel
 
@@ -35,7 +32,7 @@ Centraliser la gestion de chantier dans une application, disponible à chaque ni
 - `TBD` — Version restant à déterminer.
 - `OUT` — Fonctionnalité hors périmètre.
 
-### Entrepeneur
+### Entrepreneur
 
 - `V0` Introduire les données d'un chantier
 - `V0` Introduire les données d'un Client
@@ -81,70 +78,93 @@ Centraliser la gestion de chantier dans une application, disponible à chaque ni
 - `V2` Vérifier son affectation (à un chantier, lieux, etc..)
 - `TBD` Prendre contact avec le chef d'équipe
 
-## 3. Entités métier (V0 uniquement)
+## 3. Entités métier (V0 et V2)
 
-Client : Commanditaire des travaux
-Employee : Représente un membre du personnel de l'entreprise
-ConstructionSite : Représente le chantier suivi
-Team : Equipe affecté au chantier
+- `V0` — `Client`, commanditaire des travaux.
+- `V0` — `Employee`, membre du personnel de l’entreprise.
+- `V0` — `ConstructionSite`, chantier suivi.
+- `V2` — `Team`, équipe affectée au chantier.
 
-Enumération
-EmployeeRole : Représente les rôles aux seins de l'entreprises (SiteManager, TeamLeader, Worker)
-ConstructionSiteStatus : Représente le status actuel du chantier (Pending, Started, LateStart, Late, Draft)
+### Énumérations
 
-## 4. Propriétés et types (V0 uniquement)
+- `EmployeeRole` représente les rôles au sein de l’entreprise (`SiteManager`, `TeamLeader`, `Worker`).
+- `ConstructionSiteStatus` représente le statut actuel du chantier (`Pending`, `InProgress`, `Completed`,`Draft`).
+
+## 4. Propriétés et types (V0 et V2)
 
 ### Client
 
-| Propriété   | Type C# | Obligatoire | Défaut | Description        |
-| ----------- | ------- | ----------- | ------ | ------------------ |
-| Id          | int     | oui         | -      | identifiant unique |
-| Name        | string  | oui         | -      | nom                |
-| FirstName   | string  | oui         | -      | prénom             |
-| PhoneNumber | string  | oui         | -      | num téléphone      |
-| Mail        | string  | oui         | -      | Email              |
-| Compagny    | string  | non         | -      | Société            |
-| Note        | string? | non         | -      | Note secondaire    |
+| Propriété     | Type C#   | Obligatoire | Défaut | Description         |
+| ------------- | --------- | ----------- | ------ | ------------------- |
+| `Id`          | `int`     | oui         | -      | Identifiant unique  |
+| `LastName`    | `string`  | oui         | -      | Nom                 |
+| `FirstName`   | `string`  | oui         | -      | Prénom              |
+| `PhoneNumber` | `string`  | oui         | -      | Numéro de téléphone |
+| `Email`       | `string`  | oui         | -      | Email               |
+| `Company`     | `string?` | non         | -      | Société             |
+| `Note`        | `string?` | non         | -      | Note secondaire     |
 
 ### Employee
 
-| Propriété   | Type C# | Obligatoire | Défaut | Description          |
-| ----------- | ------- | ----------- | ------ | -------------------- |
-| Id          | int     | oui         | -      | identifiant unique   |
-| Name        | string  | oui         | -      | nom                  |
-| FirstName   | string  | oui         | -      | prénom               |
-| PhoneNumber | string  | oui         | -      | num téléphone        |
-| Mail        | string  | oui         | -      | Email                |
-| IsActive    | bool    | oui         | true   | Employé actif ou non |
+| Propriété     | Type C#        | Obligatoire | Défaut | Description          |
+| ------------- | -------------- | ----------- | ------ | -------------------- |
+| `Id`          | `int`          | oui         | -      | Identifiant unique   |
+| `LastName`    | `string`       | oui         | -      | Nom                  |
+| `FirstName`   | `string`       | oui         | -      | Prénom               |
+| `PhoneNumber` | `string`       | oui         | -      | Numéro de téléphone  |
+| `Mail`        | `string`       | oui         | -      | Email                |
+| `Role`        | `EmployeeRole` | oui         | -      | Rôle de l’employé    |
+| `Team`        | `Team?`        | non         | `null` | Équipe de l’employé  |
+| `IsActive`    | `bool`         | oui         | `true` | Employé actif ou non |
 
-### Team
+### Team (V2)
 
-| Propriété | Type C# | Obligatoire | Défaut | Description          |
-| --------- | ------- | ----------- | ------ | -------------------- |
-| Id        | int     | oui         | -      | identifiant unique   |
-| Name      | string  | non         | -      | nom d'équipe         |
-| IsActive  | bool    | oui         | true   | Activité de l'équipe |
+| Propriété    | Type C#    | Obligatoire | Défaut | Description                  |
+| ------------ | ---------- | ----------- | ------ | ---------------------------- |
+| `Id`         | `int`      | oui         | -      | Identifiant unique           |
+| `TeamLeader` | `Employee` | oui         | -      | Identifiant du chef d’équipe |
+| `IsActive`   | `bool`     | oui         | `true` | Activité de l’équipe         |
 
 ### ConstructionSite
 
-| Propriété         | Type C#                | Obligatoire | Défaut  | Description                      |
-| ----------------- | ---------------------- | ----------- | ------- | -------------------------------- |
-| Id                | int                    | oui         | -       | identifiant unique               |
-| Name              | string                 | oui         | -       | nom                              |
-| Note              | string?                | non         | -       | Note secondaire                  |
-| Status            | ConstructionSiteStatus | oui         | 'Draft' | Status actuel du chantier        |
-| StartDatePlanned  | DateOnly               | oui         | -       | Date Prévue de debut de chantier |
-| StartDate         | DateOnly?               | non         | now     | Date de debut de chantier        |
-| FinishDatePlanned | DateOnly               | oui         | -       | Date Prévue de fin de chantier   |
-| FinishDate        | DateOnly?               | non         | now     | Date de fin de chantier          |
-| SiteManager       | SiteManager            | oui         | -       | Employé qui gère le chantier     |
+| Propriété          | Type C#                  | Obligatoire | Défaut  | Description                       |
+| ------------------ | ------------------------ | ----------- | ------- | --------------------------------- |
+| `Id`               | `int`                    | oui         | -       | Identifiant unique                |
+| `Name`             | `string`                 | oui         | -       | Nom                               |
+| `Note`             | `string?`                | non         | -       | Note secondaire                   |
+| `Status`           | `ConstructionSiteStatus` | oui         | `Draft` | Statut actuel du chantier         |
+| `PlannedStartDate` | `DateOnly`               | oui         | -       | Date de début prévue              |
+| `ActualStartDate`  | `DateOnly?`              | non         | `null`  | Date de début réelle              |
+| `PlannedEndDate`   | `DateOnly`               | oui         | -       | Date de fin prévue                |
+| `ActualEndDate`    | `DateOnly?`              | non         | `null`  | Date de fin réelle                |
+| `SiteManager`      | `Employee?`              | non         | `null`  | Employé qui gère le chantier      |
+| `Client`           | `Client`                 | oui         | -       | Commanditaire du chantier         |
+| `Location`         | `string`                 | oui         | -       | Lieu du chantier                  |
+| `Teams`            | `List<Team>`             | non         | -       | Équipes affectées au chantier     |
+| `IsStartDelayed`   | `bool`                   | non         | -       | Indicateur de retard au démarrage |
+| `IsEndDelayed`     | `bool`                   | non         | -       | Indicateur de retard à la fin     |
 
-## 5. Relations et cardinalités (V0 uniquement)
+### EmployeeRole
 
-## 6. Règles métier (V0 uniquement)
+| Propriété     | Description                  |
+| ------------- | ---------------------------- |
+| `SiteManager` | Dirige le chantier           |
+| `TeamLeader`  | Dirige une équipe d’ouvriers |
+| `Worker`      | Ouvrier                      |
 
-- Un chantier doit avoir un chef de chantier affecté pour passer de Brouillon à Programmé.
+### ConstructionSiteStatus
 
-## 7. Diagramme de classes (V0 uniquement)
+| Propriété    | Description |
+| ------------ | ----------- |
+| `Pending`    | En attente  |
+| `InProgress` | En cours    |
+| `Completed`  | Fini        |
+| `Draft`      | Brouillon   |
 
-## 8. Scénarios de tests (V0 uniquement)
+## 5. Relations et cardinalités (V0)
+
+## 6. Règles métier (V0)
+
+## 7. Diagramme de classes (V0)
+
+## 8. Scénarios de tests (V0)
