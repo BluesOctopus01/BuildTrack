@@ -128,22 +128,23 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 
 ### ConstructionSite
 
-| Propriété          | Type C#                  | Obligatoire | Défaut  | Description                          |
-| ------------------ | ------------------------ | ----------- | ------- | ------------------------------------ |
-| `Id`               | `int`                    | oui         | -       | Identifiant unique                   |
-| `Name`             | `string`                 | oui         | -       | Nom                                  |
-| `Note`             | `string?`                | non         | -       | Note secondaire                      |
-| `Status`           | `ConstructionSiteStatus` | oui         | `Draft` | Statut actuel du chantier            |
-| `PlannedStartDate` | `DateOnly`               | oui         | -       | Date de début prévue                 |
-| `ActualStartDate`  | `DateOnly?`              | non         | `null`  | Date de début réelle                 |
-| `PlannedEndDate`   | `DateOnly`               | oui         | -       | Date de fin prévue                   |
-| `ActualEndDate`    | `DateOnly?`              | non         | `null`  | Date de fin réelle                   |
-| `SiteManager`      | `Employee?`              | non         | `null`  | Employé qui gère le chantier         |
-| `Client`           | `Client`                 | oui         | -       | Commanditaire du chantier            |
-| `Location`         | `string`                 | oui         | -       | Lieu du chantier                     |
-| `Teams`            | `List<Team>`             | non         | -       | `V2` — Équipes affectées au chantier |
-| `IsStartDelayed`   | `bool`                   | non         | -       | Indicateur de retard au démarrage    |
-| `IsEndDelayed`     | `bool`                   | non         | -       | Indicateur de retard à la fin        |
+| Propriété          | Type C#                  | Obligatoire | Défaut                | Description                          |
+| ------------------ | ------------------------ | ----------- | --------------------- | ------------------------------------ |
+| `Id`               | `int`                    | oui         | -                     | Identifiant unique                   |
+| `Name`             | `string`                 | oui         | -                     | Nom                                  |
+| `Note`             | `string?`                | non         | -                     | Note secondaire                      |
+| `Status`           | `ConstructionSiteStatus` | oui         | `Draft`               | Statut actuel du chantier            |
+| `PlannedStartDate` | `DateOnly?`              | non         | `null`                | Date de début prévue                 |
+| `ActualStartDate`  | `DateOnly?`              | non         | `null`                | Date de début réelle                 |
+| `PlannedEndDate`   | `DateOnly?`              | non         | `null`                | Date de fin prévue                   |
+| `ActualEndDate`    | `DateOnly?`              | non         | `null`                | Date de fin réelle                   |
+| `SiteManager`      | `Employee?`              | non         | `null`                | Employé qui gère le chantier         |
+| `Client`           | `Client?`                | non         | `null`                | Commanditaire du chantier            |
+| `Location`         | `string?`                | non         | `null`                | Lieu du chantier                     |
+| `Teams`            | `List<Team>`             | non         | -                     | `V2` — Équipes affectées au chantier |
+| `IsStartDelayed`   | `bool`                   | non         | -                     | Indicateur de retard au démarrage    |
+| `IsEndDelayed`     | `bool`                   | non         | -                     | Indicateur de retard à la fin        |
+| `CreatedAt`        | `DateTimeOffset`         | oui         | DateTimeOffset.UtcNow | Date de création du chantier en BDD  |
 
 ### EmployeeRole
 
@@ -168,11 +169,84 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 
 ```mermaid
 classDiagram
-    Client "1" -- "0..*" ConstructionSite : possède
+    Client "0..1" -- "0..*" ConstructionSite : possède
     Employee "0..1" -- "0..*" ConstructionSite : dirige
 ```
 
 ## 6. Règles métier (V0)
+
+### Gestion des dates
+
+- La date de fin prévue doit être supérieure ou égale à la date de début prévue.
+- La date de fin réelle doit être supérieure ou égale à la date de début réelle.
+- Les dates prévues peuvent être dans le futur.
+- Les dates réelles ne peuvent pas être dans le futur.
+- Un chantier peut commencer avant sa date de début prévue.
+
+### Gestion des retards
+
+- Un chantier est en retard au démarrage si :
+  - Sa date de début réelle est postérieure à sa date de début prévue.
+  - Sa date de début prévue est dépassée et le chantier n'a pas encore commencé.
+- Un chantier est en retard à la livraison si :
+  - Sa date de fin réelle est postérieure à sa date de fin prévue.
+  - Sa date de fin prévue est dépassée et le chantier n'est pas encore terminé.
+- Les indicateurs de retard sont calculés automatiquement.
+- Aucun retard n'est calculé en l'absence de la date prévue correspondante.
+- Les chantiers à l'état Draft ne sont pas considérés en retard.
+
+### Gestion des employés
+
+- Seul un employé actif ayant le rôle SiteManager
+  peut être affecté comme chef de chantier.
+- Un employé peut être désactivé à tout moment.
+- Tout chantier non terminé dont le responsable est
+  inactif nécessite un nouveau chef de chantier.
+- Un chantier ne peut pas être démarré si son
+  chef de chantier est inactif.
+- Les affectations des chantiers terminés sont
+  conservées pour préserver l'historique.
+
+### Gestion des statuts
+
+#### Draft — Brouillon
+
+- Tout chantier est initialement créé avec le statut Draft.
+- Seul le nom du chantier est obligatoire comme information métier
+  à la création.
+- Les autres informations peuvent être renseignées progressivement.
+
+#### Pending — Programmé
+
+Pour passer au statut Pending, le chantier doit posséder :
+
+- Un nom.
+- Un client.
+- Un lieu.
+- Un chef de chantier actif ayant le rôle SiteManager.
+- Une date de début prévue.
+- Une date de fin prévue.
+- Des dates cohérentes entre elles.
+
+#### InProgress — En cours
+
+- Seul un chantier programmé peut être démarré.
+- Le démarrage nécessite l'enregistrement de la date de début réelle.
+
+#### Completed — Terminé
+
+- Seul un chantier en cours peut être terminé.
+- La clôture nécessite l'enregistrement de la date de fin réelle.
+
+### Transitions de statut
+
+- Aucun retour à un statut précédent n'est autorisé.
+- Aucun statut intermédiaire ne peut être ignoré.
+
+### Gestion des permissions (hors V0)
+
+Les règles d'autorisation et de modification des données selon
+le rôle de l'utilisateur seront définies dans une version ultérieure.
 
 ## 7. Diagramme de classes (V0)
 
