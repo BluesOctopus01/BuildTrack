@@ -37,7 +37,7 @@ BuildTrack doit progressivement permettre à une entreprise de construction de :
 
 ## Phase 0 — Initialisation
 
-**Statut : en cours de finalisation**
+**Statut : terminée**
 
 Objectif : disposer d'un environnement de développement opérationnel.
 
@@ -50,7 +50,7 @@ Objectif : disposer d'un environnement de développement opérationnel.
 - [x] Configurer Codex dans VS Code.
 - [x] Tester les branches et les Pull Requests.
 - [x] Tester la revue manuelle Codex sur GitHub.
-- [ ] Nettoyer la branche distante de test si elle existe encore.
+- [x] Confirmer que la branche distante de test Codex n’existe plus.
 - [x] Intégrer la roadmap.
 - [x] Configurer la documentation de fin de session.
 
@@ -329,7 +329,7 @@ Objectif : vérifier la capacité à travailler comme développeur junior avec u
 
 ## Suivi actuel
 
-- Phase actuelle : Phase 1, avec la vérification de la branche distante de test encore ouverte en phase 0.
+- Phase actuelle : Phase 1.
 - Prochaine phase : Phase 2.
 - Dernier avancement : première description des entités, de leurs propriétés et des statuts dans [l’analyse métier](docs/domain-analysis.md). La gestion des équipes est repérée en V2.
 - Prochaine tâche : préciser dans l’analyse métier les champs et les conditions de passage de Brouillon à Programmé, puis vérifier cette règle sur un chantier complet et un chantier auquel il manque une donnée obligatoire.

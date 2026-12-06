@@ -36,6 +36,7 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 
 - `V0` Introduire les données d'un chantier
 - `V0` Introduire les données d'un Client
+- `V0` Créer un employé
 - `V2` Gérer les rendez vous avec le client
 - `TBD` Contacter facilement les différents acteur lié au chantier (Client, chef de chantier, chef d'équipe, ouvrier)
 - `V0` Affecter un chef de chantier
@@ -106,16 +107,16 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 
 ### Employee
 
-| Propriété     | Type C#        | Obligatoire | Défaut | Description          |
-| ------------- | -------------- | ----------- | ------ | -------------------- |
-| `Id`          | `int`          | oui         | -      | Identifiant unique   |
-| `LastName`    | `string`       | oui         | -      | Nom                  |
-| `FirstName`   | `string`       | oui         | -      | Prénom               |
-| `PhoneNumber` | `string`       | oui         | -      | Numéro de téléphone  |
-| `Mail`        | `string`       | oui         | -      | Email                |
-| `Role`        | `EmployeeRole` | oui         | -      | Rôle de l’employé    |
-| `Team`        | `Team?`        | non         | `null` | Équipe de l’employé  |
-| `IsActive`    | `bool`         | oui         | `true` | Employé actif ou non |
+| Propriété     | Type C#        | Obligatoire | Défaut | Description                |
+| ------------- | -------------- | ----------- | ------ | -------------------------- |
+| `Id`          | `int`          | oui         | -      | Identifiant unique         |
+| `LastName`    | `string`       | oui         | -      | Nom                        |
+| `FirstName`   | `string`       | oui         | -      | Prénom                     |
+| `PhoneNumber` | `string`       | oui         | -      | Numéro de téléphone        |
+| `Mail`        | `string`       | oui         | -      | Email                      |
+| `Role`        | `EmployeeRole` | oui         | -      | Rôle de l’employé          |
+| `Team`        | `Team?`        | non         | `null` | `V2` — Équipe de l’employé |
+| `IsActive`    | `bool`         | oui         | `true` | Employé actif ou non       |
 
 ### Team (V2)
 
@@ -127,22 +128,22 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 
 ### ConstructionSite
 
-| Propriété          | Type C#                  | Obligatoire | Défaut  | Description                       |
-| ------------------ | ------------------------ | ----------- | ------- | --------------------------------- |
-| `Id`               | `int`                    | oui         | -       | Identifiant unique                |
-| `Name`             | `string`                 | oui         | -       | Nom                               |
-| `Note`             | `string?`                | non         | -       | Note secondaire                   |
-| `Status`           | `ConstructionSiteStatus` | oui         | `Draft` | Statut actuel du chantier         |
-| `PlannedStartDate` | `DateOnly`               | oui         | -       | Date de début prévue              |
-| `ActualStartDate`  | `DateOnly?`              | non         | `null`  | Date de début réelle              |
-| `PlannedEndDate`   | `DateOnly`               | oui         | -       | Date de fin prévue                |
-| `ActualEndDate`    | `DateOnly?`              | non         | `null`  | Date de fin réelle                |
-| `SiteManager`      | `Employee?`              | non         | `null`  | Employé qui gère le chantier      |
-| `Client`           | `Client`                 | oui         | -       | Commanditaire du chantier         |
-| `Location`         | `string`                 | oui         | -       | Lieu du chantier                  |
-| `Teams`            | `List<Team>`             | non         | -       | Équipes affectées au chantier     |
-| `IsStartDelayed`   | `bool`                   | non         | -       | Indicateur de retard au démarrage |
-| `IsEndDelayed`     | `bool`                   | non         | -       | Indicateur de retard à la fin     |
+| Propriété          | Type C#                  | Obligatoire | Défaut  | Description                          |
+| ------------------ | ------------------------ | ----------- | ------- | ------------------------------------ |
+| `Id`               | `int`                    | oui         | -       | Identifiant unique                   |
+| `Name`             | `string`                 | oui         | -       | Nom                                  |
+| `Note`             | `string?`                | non         | -       | Note secondaire                      |
+| `Status`           | `ConstructionSiteStatus` | oui         | `Draft` | Statut actuel du chantier            |
+| `PlannedStartDate` | `DateOnly`               | oui         | -       | Date de début prévue                 |
+| `ActualStartDate`  | `DateOnly?`              | non         | `null`  | Date de début réelle                 |
+| `PlannedEndDate`   | `DateOnly`               | oui         | -       | Date de fin prévue                   |
+| `ActualEndDate`    | `DateOnly?`              | non         | `null`  | Date de fin réelle                   |
+| `SiteManager`      | `Employee?`              | non         | `null`  | Employé qui gère le chantier         |
+| `Client`           | `Client`                 | oui         | -       | Commanditaire du chantier            |
+| `Location`         | `string`                 | oui         | -       | Lieu du chantier                     |
+| `Teams`            | `List<Team>`             | non         | -       | `V2` — Équipes affectées au chantier |
+| `IsStartDelayed`   | `bool`                   | non         | -       | Indicateur de retard au démarrage    |
+| `IsEndDelayed`     | `bool`                   | non         | -       | Indicateur de retard à la fin        |
 
 ### EmployeeRole
 
@@ -162,6 +163,14 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 | `Draft`      | Brouillon   |
 
 ## 5. Relations et cardinalités (V0)
+
+## 5. Relations et cardinalités (V0)
+
+```mermaid
+classDiagram
+    Client "1" -- "0..*" ConstructionSite : possède
+    Employee "0..1" -- "0..*" ConstructionSite : dirige
+```
 
 ## 6. Règles métier (V0)
 
