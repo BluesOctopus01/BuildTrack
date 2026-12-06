@@ -37,6 +37,8 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 - `V0` Introduire les données d'un chantier
 - `V0` Introduire les données d'un Client
 - `V0` Créer un employé
+- `V0` Désactiver un employé
+- `V0` Identifier les chantiers nécessitant un nouveau chef de chantier
 - `V2` Gérer les rendez vous avec le client
 - `TBD` Contacter facilement les différents acteur lié au chantier (Client, chef de chantier, chef d'équipe, ouvrier)
 - `V0` Affecter un chef de chantier
@@ -128,6 +130,8 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 
 ### ConstructionSite
 
+La colonne « Obligatoire » indique si la propriété doit avoir une valeur dès la création. Les règles de transition précisent quelles propriétés optionnelles en brouillon deviennent obligatoires ensuite.
+
 | Propriété          | Type C#                  | Obligatoire | Défaut                | Description                          |
 | ------------------ | ------------------------ | ----------- | --------------------- | ------------------------------------ |
 | `Id`               | `int`                    | oui         | -                     | Identifiant unique                   |
@@ -141,10 +145,11 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 | `SiteManager`      | `Employee?`              | non         | `null`                | Employé qui gère le chantier         |
 | `Client`           | `Client?`                | non         | `null`                | Commanditaire du chantier            |
 | `Location`         | `string?`                | non         | `null`                | Lieu du chantier                     |
-| `Teams`            | `List<Team>`             | non         | -                     | `V2` — Équipes affectées au chantier |
-| `IsStartDelayed`   | `bool`                   | non         | -                     | Indicateur de retard au démarrage    |
-| `IsEndDelayed`     | `bool`                   | non         | -                     | Indicateur de retard à la fin        |
-| `CreatedAt`        | `DateTimeOffset`         | oui         | DateTimeOffset.UtcNow | Date de création du chantier en BDD  |
+| `Teams`            | `List<Team>`             | non         | Liste vide            | `V2` — Équipes affectées au chantier |
+| `IsStartDelayed`   | `bool`                   | Calculé     | -                     | Indicateur de retard au démarrage    |
+| `IsEndDelayed`     | `bool`                   | Calculé     | -                     | Indicateur de retard à la fin        |
+
+Proposition à confirmer pour la V0. Ajouter `CreatedAt` de type `DateTimeOffset`, renseigné automatiquement en UTC à la création du chantier, dès sa création en mémoire.
 
 ### EmployeeRole
 
@@ -158,12 +163,10 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 
 | Propriété    | Description |
 | ------------ | ----------- |
-| `Pending`    | En attente  |
+| `Pending`    | Programmé   |
 | `InProgress` | En cours    |
-| `Completed`  | Fini        |
+| `Completed`  | Terminé     |
 | `Draft`      | Brouillon   |
-
-## 5. Relations et cardinalités (V0)
 
 ## 5. Relations et cardinalités (V0)
 
@@ -173,12 +176,14 @@ classDiagram
     Employee "0..1" -- "0..*" ConstructionSite : dirige
 ```
 
+Un client et un employé peuvent chacun être associés à zéro ou plusieurs chantiers. Un brouillon peut avoir zéro ou un client et zéro ou un chef de chantier. À partir du statut `Pending`, il doit avoir exactement un client et un chef de chantier. La désactivation du chef de chantier conserve l’affectation existante.
+
 ## 6. Règles métier (V0)
 
 ### Gestion des dates
 
-- La date de fin prévue doit être supérieure ou égale à la date de début prévue.
-- La date de fin réelle doit être supérieure ou égale à la date de début réelle.
+- Si les deux dates prévues sont renseignées, la date de fin prévue doit être supérieure ou égale à la date de début prévue.
+- Si la date de fin réelle est renseignée, la date de début réelle doit l’être aussi, et la fin doit être à la même date ou après le début.
 - Les dates prévues peuvent être dans le futur.
 - Les dates réelles ne peuvent pas être dans le futur.
 - Un chantier peut commencer avant sa date de début prévue.
@@ -215,6 +220,8 @@ classDiagram
 - Seul le nom du chantier est obligatoire comme information métier
   à la création.
 - Les autres informations peuvent être renseignées progressivement.
+
+Proposition à confirmer pour la V0. Autoriser la suppression manuelle d’un chantier au statut `Draft`, sans expiration automatique.
 
 #### Pending — Programmé
 

@@ -69,7 +69,7 @@ Objectif : consolider les connaissances C# et découvrir LINQ à travers une app
 - [x] Analyser le besoin métier et délimiter le périmètre fonctionnel de la V0.
 - [ ] Créer la solution et le premier projet .NET.
 - [ ] Modéliser l'entité ConstructionSite.
-- [ ] Définir les statuts et les règles métier.
+- [x] Définir les statuts et les règles métier.
 - [ ] Créer des tests unitaires.
 - [ ] Gérer une collection de chantiers en mémoire.
 - [ ] Ajouter et consulter des chantiers.
@@ -331,9 +331,9 @@ Objectif : vérifier la capacité à travailler comme développeur junior avec u
 
 - Phase actuelle : Phase 1.
 - Prochaine phase : Phase 2.
-- Dernier avancement : première description des entités, de leurs propriétés et des statuts dans [l’analyse métier](docs/domain-analysis.md). La gestion des équipes est repérée en V2.
-- Prochaine tâche : préciser dans l’analyse métier les champs et les conditions de passage de Brouillon à Programmé, puis vérifier cette règle sur un chantier complet et un chantier auquel il manque une donnée obligatoire.
-- Ensuite, formaliser les règles de démarrage, de fin et de retard avec des scénarios datés.
+- Dernier avancement : cardinalités et règles métier V0 définies dans [l’analyse métier](docs/domain-analysis.md).
+- Prochaine tâche : réaliser le diagramme de classes Mermaid et écrire les scénarios de tests V0 à partir des règles établies.
+- Points à confirmer : ajout de `CreatedAt` et suppression manuelle des brouillons sans expiration automatique.
 
 ## Gestion de la roadmap
 
