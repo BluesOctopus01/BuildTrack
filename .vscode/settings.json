@@ -1,0 +1,7 @@
+{
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Follow Conventional Commits. Use English, imperative verbs and concise descriptions. Format: type(scope): description. The scope is optional."
+    }
+  ]
+}
