@@ -2,7 +2,7 @@
 
 BuildTrack est un projet pédagogique d’application de gestion et de suivi de chantiers. Son objectif est de développer les compétences nécessaires pour rejoindre une entreprise en 2027 comme développeur full stack junior, avec une spécialisation backend en C# et .NET.
 
-La stack s’inspire des échanges avec un professionnel avec une entreprise. Les technologies seront introduites au fur et à mesure des besoins du projet.
+La stack s’inspire d’échanges avec un professionnel du secteur. Les technologies seront introduites au fur et à mesure des besoins du projet.
 
 ## Fonctionnalités prévues
 
