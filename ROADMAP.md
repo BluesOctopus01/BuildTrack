@@ -4,7 +4,7 @@
 
 Développer une application full stack de gestion et de suivi de chantiers afin d'acquérir les compétences nécessaires pour intégrer une entreprise en tant que développeur junior C#/.NET en 2027.
 
-Le projet s'inspire de l'environnement technique de Thomas & Piron.
+BuildTrack sert de projet de bachelier et prépare au stage en développement backend chez Thomas & Piron ICT en février 2027. Entity Framework Core fait l’objet d’un apprentissage séparé pour le stage.
 
 L'objectif prioritaire est l'apprentissage et l'autonomie du développeur, et non la rapidité de livraison.
 
@@ -58,189 +58,69 @@ Objectif : disposer d'un environnement de développement opérationnel.
 
 ---
 
-## Phase 1 — C# et logique métier
+## Phase 1 — Analyse métier et maquettes
 
 **Statut : en cours**
 
-Objectif : consolider les connaissances C# et découvrir LINQ à travers une application métier simple.
+- [x] Analyser le besoin et définir les statuts et règles métier des chantiers.
+- [ ] Valider les propositions de l’analyse métier, notamment sur les équipes et le tableau de bord.
+- [ ] Compléter le diagramme de classes et les scénarios de tests V0.
+- [ ] Créer les wireframes et les mockups des parcours V0.
 
-### Fonctionnalités
-
-- [x] Analyser le besoin métier et délimiter le périmètre fonctionnel de la V0.
-- [ ] Créer la solution et le premier projet .NET.
-- [ ] Modéliser l'entité ConstructionSite.
-- [x] Définir les statuts et les règles métier.
-- [ ] Créer des tests unitaires.
-- [ ] Gérer une collection de chantiers en mémoire.
-- [ ] Ajouter et consulter des chantiers.
-- [ ] Modifier leur état.
-- [ ] Rechercher et filtrer avec LINQ.
-- [ ] Trier et regrouper les résultats.
-- [ ] Calculer des statistiques simples.
-
-### Compétences à travailler
-
-- Structure d'un projet .NET.
-- Classes et constructeurs.
-- Encapsulation.
-- Interfaces.
-- Enums.
-- Types nullable.
-- Exceptions.
-- Collections génériques.
-- Expressions lambda.
-- LINQ.
-- Tests unitaires avec xUnit.
-
-**Livrable :** une application console fonctionnelle et testée.
+**Livrable** — Des parcours et règles métier prêts à être implémentés.
 
 ---
 
-## Phase 2 — ASP.NET Core Web API
+## Phase 2 — Premier parcours Angular avec des données fictives
 
 **Statut : à faire**
 
-Objectif : transformer la logique métier existante en une API REST.
+- [ ] Initialiser Angular et TypeScript, la navigation et les formulaires du premier parcours.
+- [ ] Commencer par la gestion des clients. Fournir les données fictives et gérer l’état dans les services Angular.
+- [ ] Utiliser `@if`, `@for` et `@switch` selon les besoins des écrans.
 
-### Fonctionnalités
-
-- [ ] Créer un projet ASP.NET Core Web API.
-- [ ] Exposer les chantiers via des endpoints HTTP.
-- [ ] Permettre leur création et leur modification.
-- [ ] Gérer les changements de statut.
-- [ ] Ajouter la recherche et le filtrage.
-- [ ] Valider les données reçues.
-- [ ] Gérer correctement les erreurs HTTP.
-- [ ] Documenter et tester l'API.
-
-### Compétences à travailler
-
-- HTTP et REST.
-- Controllers et routing.
-- DTOs.
-- Services.
-- Injection de dépendances.
-- Middleware.
-- Validation.
-- Codes de statut HTTP.
-- Async / Await.
-- CancellationToken.
-- OpenAPI.
-
-**Livrable :** une API REST fonctionnelle utilisant des données en mémoire.
+**Livrable** — Un parcours client utilisable avec des données fictives.
 
 ---
 
-## Phase 3 — Entity Framework Core et SQL Server
+## Phase 3 — Première intégration Angular, .NET et SQL Server
 
 **Statut : à faire**
 
-Objectif : introduire la persistance des données.
+- [ ] Structurer le backend ASP.NET Core/.NET 10 en API, Core et Infrastructure.
+- [ ] Exposer le parcours client via l’API et persister les données dans SQL Server avec Dapper et un repository.
+- [ ] Remplacer les données fictives du service Angular par des appels `HttpClient`.
+- [ ] Tester le parcours et expliquer le trajet des données, du formulaire jusqu’à SQL Server et au retour dans l’interface.
 
-### Fonctionnalités
-
-- [ ] Configurer une instance SQL Server accessible depuis l'environnement de développement.
-- [ ] Connecter l'API à SQL Server.
-- [ ] Configurer Entity Framework Core.
-- [ ] Créer les premières migrations.
-- [ ] Persister les chantiers.
-- [ ] Ajouter la gestion des clients.
-- [ ] Ajouter la gestion des tâches.
-- [ ] Configurer les relations entre les entités.
-- [ ] Effectuer les recherches en base de données.
-- [ ] Introduire la pagination.
-
-### Compétences à travailler
-
-- ORM.
-- DbContext et DbSet.
-- Migrations.
-- Relations et cardinalités.
-- LINQ to Entities.
-- IEnumerable et IQueryable.
-- Change tracking.
-- Requêtes asynchrones.
-- Transactions.
-- Index et performances SQL.
-
-**Livrable :** une API connectée à une base de données relationnelle.
+**Jalon avant le stage** — Intégrer le premier parcours de bout en bout pour pratiquer C#, HTTP, l’injection de dépendances, les accès SQL et les tests.
 
 ---
 
-## Phase 4 — Clean Architecture et Light DDD
+## Phase 4 — Intégration progressive des autres fonctionnalités V0
 
 **Statut : à faire**
 
-Objectif : apprendre à structurer une application maintenable en refactorisant le code existant.
+- [ ] Enchaîner la gestion des employés, les chantiers et leur cycle de vie, les équipes et leurs affectations, puis le tableau de bord et le suivi des retards.
+- [ ] Pour chaque fonctionnalité, partir des écrans et des services Angular avec des données fictives, puis intégrer le backend et vérifier les règles métier.
+- [ ] Consolider C#, les collections, LINQ en mémoire, l’asynchronisme et les tests xUnit au fil des fonctionnalités. Appliquer le Light DDD aux règles métier qui le justifient.
 
-### Fonctionnalités techniques
-
-- [ ] Identifier les problèmes de couplage.
-- [ ] Séparer les responsabilités.
-- [ ] Isoler le domaine métier.
-- [ ] Structurer les cas d'utilisation.
-- [ ] Isoler la persistance.
-- [ ] Organiser les dépendances entre les projets.
-- [ ] Améliorer la testabilité.
-- [ ] Vérifier que les fonctionnalités existantes restent opérationnelles.
-
-### Compétences à travailler
-
-- Principes SOLID.
-- Clean Architecture.
-- Inversion des dépendances.
-- Domain.
-- Application.
-- Infrastructure.
-- Presentation.
-- Entités.
-- Value Objects.
-- Invariants métier.
-- Agrégats.
-- Repository Pattern lorsque justifié.
-- Refactoring.
-
-**Livrable :** un backend correctement structuré et maintenable.
+**Livrable** — Une V0 intégrée de bout en bout.
 
 ---
 
-## Phase 5 — Frontend React et TypeScript
+## Phase 5 — Validation académique et défense
 
 **Statut : à faire**
 
-Objectif : rendre l'application accessible depuis un navigateur.
+- [ ] Vérifier les critères d’acceptation, compléter les tests et documenter le lancement du projet.
+- [ ] Préparer une démonstration et expliquer les décisions d’architecture ainsi que le parcours des données.
+- [ ] Réaliser et tester une petite modification en autonomie.
 
-### Fonctionnalités
-
-- [ ] Initialiser le projet frontend.
-- [ ] Créer une interface de navigation.
-- [ ] Afficher la liste des chantiers.
-- [ ] Afficher le détail d'un chantier.
-- [ ] Créer et modifier un chantier.
-- [ ] Gérer les clients.
-- [ ] Gérer les tâches.
-- [ ] Ajouter la recherche et les filtres.
-- [ ] Créer un tableau de bord simple.
-
-### Compétences à travailler
-
-- JavaScript moderne.
-- TypeScript.
-- React.
-- Composants.
-- Props et state.
-- Hooks.
-- Routing.
-- Formulaires.
-- Appels API.
-- Gestion des erreurs.
-- Gestion des chargements.
-
-**Livrable :** une première version full stack utilisable.
+**Livrable** — Une V0 documentée et prête pour la défense.
 
 ---
 
-## Phase 6 — Sécurité, fonctionnalités avancées et qualité
+## Phase 6 — Sécurité et évolutions après la V0
 
 **Statut : à faire**
 
@@ -251,8 +131,7 @@ Objectif : rapprocher BuildTrack d'une application professionnelle.
 - [ ] Ajouter l'authentification.
 - [ ] Gérer les utilisateurs.
 - [ ] Configurer les rôles et permissions.
-- [ ] Gérer les équipes et leurs affectations.
-- [ ] Identifier les chantiers en retard.
+- [ ] Réévaluer les tâches de chantier, conservées en réserve.
 - [ ] Enrichir le tableau de bord.
 - [ ] Ajouter des tests d'intégration.
 - [ ] Mettre en place la journalisation.
@@ -331,8 +210,8 @@ Objectif : vérifier la capacité à travailler comme développeur junior avec u
 
 - Phase actuelle : Phase 1.
 - Prochaine phase : Phase 2.
-- Dernier avancement : cardinalités et règles métier V0 définies dans [l’analyse métier](docs/domain-analysis.md).
-- Prochaine tâche : réaliser le diagramme de classes Mermaid et écrire les scénarios de tests V0 à partir des règles établies.
+- Dernier avancement : périmètre académique V0 documenté et propositions ajoutées pour les équipes, leurs affectations et le tableau de bord dans [l’analyse métier](docs/domain-analysis.md).
+- Prochaine tâche : valider les propositions sur les équipes et le tableau de bord, puis compléter le diagramme de classes et les scénarios de tests V0.
 - Points à confirmer : ajout de `CreatedAt` et suppression manuelle des brouillons sans expiration automatique.
 
 ## Gestion de la roadmap
