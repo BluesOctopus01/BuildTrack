@@ -26,17 +26,23 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 
 ## 2. Périmètre fonctionnel
 
-- `V0` — Prototype initial en C#, centré sur les chantiers et les clients.
-- `V1` — Première application web fonctionnelle.
+- `V0` — Application web académique couvrant la gestion des clients, des employés, des chantiers et de leur cycle de vie, des équipes et de leurs affectations, ainsi que le tableau de bord et le suivi des retards.
+- `V1` — Évolutions suivant la V0.
 - `V2` — Évolutions fonctionnelles futures.
 - `TBD` — Version restant à déterminer.
 - `OUT` — Fonctionnalité hors périmètre.
+
+La gestion des tâches de chantier reste en réserve.
 
 ### Entrepreneur
 
 - `V0` Introduire les données d'un chantier
 - `V0` Introduire les données d'un Client
+- `V0` Consulter et modifier les données d'un client
 - `V0` Créer un employé
+- `V0` Consulter et modifier les données d’un employé
+- `V0` Créer, consulter et modifier une équipe (proposition à valider pour cet acteur)
+- `V0` Gérer la composition et désactiver une équipe (proposition à valider pour cet acteur)
 - `V0` Désactiver un employé
 - `V0` Identifier les chantiers nécessitant un nouveau chef de chantier
 - `V2` Gérer les rendez vous avec le client
@@ -48,7 +54,7 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 - `V0` Associer un client à un chantier
 - `V0` Consulter le nombre de jours restants
 - `V0` Identifier les chantiers en retard
-- `V1` Consulter les statistiques des chantiers
+- `V0` Consulter les statistiques des chantiers dans un tableau de bord
 - `V2` Consulter les notes de chantier
 - `TBD` Rajouter une notes informative sur le chantier
 - `TBD` Retrouver un agenda de rendez vous lié au chantier (acheminement de marchandise, rdv professionel)
@@ -57,10 +63,11 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 ### Chef de chantier
 
 - `TBD` Contacter facilement les différents acteur lié au chantier (Client, chef d'équipe, ouvrier)
-- `V2` Affecter une ou plusieurs équipes
+- `V0` Affecter une ou plusieurs équipes à un chantier
+- `V0` Retirer une affectation (proposition à valider)
 - `TBD` Retrouver les données lié aux chantiers (metrics, notes, lieux, nombre de jour restant, etc.)
 - `TBD` Mettre à jour les tâches (créer, ajouter, modifier, assigner)
-- `V2` Affecter des équipes à une tache.
+- `TBD` Affecter des équipes à une tache.
 - `TBD` Valider l'avancement d'une tache.
 - `TBD` Accéder à l'agenda du chantier
 - `V2` Rajouter une intempérie
@@ -81,19 +88,19 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 - `V2` Vérifier son affectation (à un chantier, lieux, etc..)
 - `TBD` Prendre contact avec le chef d'équipe
 
-## 3. Entités métier (V0 et V2)
+## 3. Entités métier (V0)
 
 - `V0` — `Client`, commanditaire des travaux.
 - `V0` — `Employee`, membre du personnel de l’entreprise.
 - `V0` — `ConstructionSite`, chantier suivi.
-- `V2` — `Team`, équipe affectée au chantier.
+- `V0` — `Team`, équipe de l’entreprise pouvant être affectée à des chantiers.
 
 ### Énumérations
 
 - `EmployeeRole` représente les rôles au sein de l’entreprise (`SiteManager`, `TeamLeader`, `Worker`).
 - `ConstructionSiteStatus` représente le statut actuel du chantier (`Pending`, `InProgress`, `Completed`,`Draft`).
 
-## 4. Propriétés et types (V0 et V2)
+## 4. Propriétés et types (V0)
 
 ### Client
 
@@ -109,45 +116,46 @@ Centraliser le suivi des chantiers et présenter à chaque acteur les informatio
 
 ### Employee
 
-| Propriété     | Type C#        | Obligatoire | Défaut | Description                |
-| ------------- | -------------- | ----------- | ------ | -------------------------- |
-| `Id`          | `int`          | oui         | -      | Identifiant unique         |
-| `LastName`    | `string`       | oui         | -      | Nom                        |
-| `FirstName`   | `string`       | oui         | -      | Prénom                     |
-| `PhoneNumber` | `string`       | oui         | -      | Numéro de téléphone        |
-| `Mail`        | `string`       | oui         | -      | Email                      |
-| `Role`        | `EmployeeRole` | oui         | -      | Rôle de l’employé          |
-| `Team`        | `Team?`        | non         | `null` | `V2` — Équipe de l’employé |
-| `IsActive`    | `bool`         | oui         | `true` | Employé actif ou non       |
+| Propriété     | Type C#        | Obligatoire | Défaut | Description          |
+| ------------- | -------------- | ----------- | ------ | -------------------- |
+| `Id`          | `int`          | oui         | -      | Identifiant unique   |
+| `LastName`    | `string`       | oui         | -      | Nom                  |
+| `FirstName`   | `string`       | oui         | -      | Prénom               |
+| `PhoneNumber` | `string`       | oui         | -      | Numéro de téléphone  |
+| `Mail`        | `string`       | oui         | -      | Email                |
+| `Role`        | `EmployeeRole` | oui         | -      | Rôle de l’employé    |
+| `Team`        | `Team?`        | non         | `null` | Équipe de l’ouvrier  |
+| `IsActive`    | `bool`         | oui         | `true` | Employé actif ou non |
 
-### Team (V2)
+### Team
 
-| Propriété    | Type C#    | Obligatoire | Défaut | Description                  |
-| ------------ | ---------- | ----------- | ------ | ---------------------------- |
-| `Id`         | `int`      | oui         | -      | Identifiant unique           |
-| `TeamLeader` | `Employee` | oui         | -      | Identifiant du chef d’équipe |
-| `IsActive`   | `bool`     | oui         | `true` | Activité de l’équipe         |
+| Propriété    | Type C#    | Obligatoire | Défaut | Description          |
+| ------------ | ---------- | ----------- | ------ | -------------------- |
+| `Id`         | `int`      | oui         | -      | Identifiant unique   |
+| `Name`       | `string`   | oui         | -      | Nom de l’équipe      |
+| `TeamLeader` | `Employee` | oui         | -      | Chef d’équipe        |
+| `IsActive`   | `bool`     | oui         | `true` | Activité de l’équipe |
 
 ### ConstructionSite
 
 La colonne « Obligatoire » indique si la propriété doit avoir une valeur dès la création. Les règles de transition précisent quelles propriétés optionnelles en brouillon deviennent obligatoires ensuite.
 
-| Propriété          | Type C#                  | Obligatoire | Défaut                | Description                          |
-| ------------------ | ------------------------ | ----------- | --------------------- | ------------------------------------ |
-| `Id`               | `int`                    | oui         | -                     | Identifiant unique                   |
-| `Name`             | `string`                 | oui         | -                     | Nom                                  |
-| `Note`             | `string?`                | non         | -                     | Note secondaire                      |
-| `Status`           | `ConstructionSiteStatus` | oui         | `Draft`               | Statut actuel du chantier            |
-| `PlannedStartDate` | `DateOnly?`              | non         | `null`                | Date de début prévue                 |
-| `ActualStartDate`  | `DateOnly?`              | non         | `null`                | Date de début réelle                 |
-| `PlannedEndDate`   | `DateOnly?`              | non         | `null`                | Date de fin prévue                   |
-| `ActualEndDate`    | `DateOnly?`              | non         | `null`                | Date de fin réelle                   |
-| `SiteManager`      | `Employee?`              | non         | `null`                | Employé qui gère le chantier         |
-| `Client`           | `Client?`                | non         | `null`                | Commanditaire du chantier            |
-| `Location`         | `string?`                | non         | `null`                | Lieu du chantier                     |
-| `Teams`            | `List<Team>`             | non         | Liste vide            | `V2` — Équipes affectées au chantier |
-| `IsStartDelayed`   | `bool`                   | Calculé     | -                     | Indicateur de retard au démarrage    |
-| `IsEndDelayed`     | `bool`                   | Calculé     | -                     | Indicateur de retard à la fin        |
+| Propriété          | Type C#                  | Obligatoire | Défaut     | Description                       |
+| ------------------ | ------------------------ | ----------- | ---------- | --------------------------------- |
+| `Id`               | `int`                    | oui         | -          | Identifiant unique                |
+| `Name`             | `string`                 | oui         | -          | Nom                               |
+| `Note`             | `string?`                | non         | -          | Note secondaire                   |
+| `Status`           | `ConstructionSiteStatus` | oui         | `Draft`    | Statut actuel du chantier         |
+| `PlannedStartDate` | `DateOnly?`              | non         | `null`     | Date de début prévue              |
+| `ActualStartDate`  | `DateOnly?`              | non         | `null`     | Date de début réelle              |
+| `PlannedEndDate`   | `DateOnly?`              | non         | `null`     | Date de fin prévue                |
+| `ActualEndDate`    | `DateOnly?`              | non         | `null`     | Date de fin réelle                |
+| `SiteManager`      | `Employee?`              | non         | `null`     | Employé qui gère le chantier      |
+| `Client`           | `Client?`                | non         | `null`     | Commanditaire du chantier         |
+| `Location`         | `string?`                | non         | `null`     | Lieu du chantier                  |
+| `Teams`            | `List<Team>`             | non         | Liste vide | Équipes affectées au chantier     |
+| `IsStartDelayed`   | `bool`                   | Calculé     | -          | Indicateur de retard au démarrage |
+| `IsEndDelayed`     | `bool`                   | Calculé     | -          | Indicateur de retard à la fin     |
 
 Proposition à confirmer pour la V0. Ajouter `CreatedAt` de type `DateTimeOffset`, renseigné automatiquement en UTC à la création du chantier, dès sa création en mémoire.
 
@@ -174,9 +182,14 @@ Proposition à confirmer pour la V0. Ajouter `CreatedAt` de type `DateTimeOffset
 classDiagram
     Client "0..1" -- "0..*" ConstructionSite : possède
     Employee "0..1" -- "0..*" ConstructionSite : dirige
+    Employee "1" -- "0..*" Team : dirige une équipe
+    Team "0..1" -- "0..*" Employee : regroupe des ouvriers
+    Team "0..*" -- "0..*" ConstructionSite : est affectée
 ```
 
 Un client et un employé peuvent chacun être associés à zéro ou plusieurs chantiers. Un brouillon peut avoir zéro ou un client et zéro ou un chef de chantier. À partir du statut `Pending`, il doit avoir exactement un client et un chef de chantier. La désactivation du chef de chantier conserve l’affectation existante.
+
+Une équipe a exactement un chef, qui peut diriger plusieurs équipes. Une équipe peut regrouper zéro ou plusieurs ouvriers. Un ouvrier appartient à zéro ou une équipe. Un chantier peut accueillir plusieurs équipes et une même équipe peut être affectée à plusieurs chantiers simultanément.
 
 ## 6. Règles métier (V0)
 
@@ -200,6 +213,12 @@ Un client et un employé peuvent chacun être associés à zéro ou plusieurs ch
 - Aucun retard n'est calculé en l'absence de la date prévue correspondante.
 - Les chantiers à l'état Draft ne sont pas considérés en retard.
 
+### Tableau de bord
+
+- Afficher le nombre de chantiers par statut.
+- Lister les chantiers signalés par `IsStartDelayed` ou `IsEndDelayed`. Afficher chaque chantier une seule fois et indiquer les deux types de retard lorsqu’ils sont présents.
+- Inclure les retards constatés après le démarrage ou la livraison en appliquant les règles de gestion des retards.
+
 ### Gestion des employés
 
 - Seul un employé actif ayant le rôle SiteManager
@@ -211,6 +230,21 @@ Un client et un employé peuvent chacun être associés à zéro ou plusieurs ch
   chef de chantier est inactif.
 - Les affectations des chantiers terminés sont
   conservées pour préserver l'historique.
+
+### Gestion des équipes
+
+- Une équipe a un nom et un chef dès sa création. Elle peut être créée sans ouvrier.
+- Seul un employé actif ayant le rôle `TeamLeader` peut être désigné comme chef d’équipe.
+- Seul un employé actif ayant le rôle `Worker` peut être ajouté comme ouvrier à une équipe. Un ouvrier ne peut appartenir qu’à une seule équipe à la fois.
+- La désactivation d’un employé conserve son lien avec l’équipe. Si le chef est inactif, il doit être remplacé avant toute nouvelle affectation de l’équipe.
+
+### Affectation des équipes aux chantiers
+
+- Seule une équipe active ayant un chef actif peut être affectée à un chantier au statut `Pending` ou `InProgress`.
+- Une même équipe ne peut être affectée qu’une fois au même chantier.
+- Une affectation peut être retirée tant que le chantier est programmé ou en cours. Les affectations des chantiers terminés sont conservées.
+- La désactivation d’une équipe conserve ses affectations existantes et bloque les nouvelles.
+- Le passage à `Pending` ou à `InProgress` reste possible sans équipe affectée.
 
 ### Gestion des statuts
 

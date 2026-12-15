@@ -6,7 +6,7 @@ BuildTrack est une application pédagogique de gestion et de suivi de chantiers.
 
 L'objectif principal est de développer mes compétences afin d'intégrer une entreprise en tant que développeur junior full stack, orienté backend C#/.NET, en 2027.
 
-La stack technique s'inspire de celle communiquée par un professionnel de Thomas & Piron.
+BuildTrack sert aussi de projet de bachelier et de préparation au stage en développement backend chez Thomas & Piron ICT en février 2027.
 
 La progression pédagogique est prioritaire sur la rapidité de livraison du produit.
 
@@ -14,16 +14,18 @@ La progression pédagogique est prioritaire sur la rapidité de livraison du pro
 
 - C# / .NET 10
 - ASP.NET Core Web API
-- Entity Framework Core
+- Dapper et repositories
 - Microsoft SQL Server
-- Clean Architecture
-- Light DDD
-- React / TypeScript
+- Clean Architecture avec API, Core et Infrastructure
+- Light DDD lorsque pertinent
+- Angular et TypeScript
 - xUnit
 - Git / GitHub
-- Azure DevOps
+- Azure DevOps dans une phase ultérieure
 
-Ces technologies doivent être introduites progressivement, selon les besoins du projet.
+Les contraintes académiques imposent `@if`, `@for` et `@switch`, la gestion de l’état exclusivement via les services Angular et les appels API via `HttpClient`. Entity Framework Core, NgRx et Redux sont exclus de BuildTrack. Entity Framework Core est étudié séparément pour le stage. Le frontend reste une seule application Angular conformément à KISS et YAGNI.
+
+Après l’analyse et les maquettes, développer chaque fonctionnalité dans Angular avec des données fictives fournies par des services, puis l’intégrer progressivement au backend. Commencer l’intégration dès la première fonctionnalité pour donner la priorité à l’apprentissage de C# et du développement backend avant le stage.
 
 ## 3. Mon niveau initial
 
@@ -39,7 +41,7 @@ Ces technologies doivent être introduites progressivement, selon les besoins du
 | SQL                              |         3 |
 | Clean Architecture               |         1 |
 | DDD                              |         0 |
-| React / JavaScript               |         1 |
+| Angular / TypeScript             | À évaluer |
 | Git / GitHub                     |         2 |
 | Tests unitaires                  |         2 |
 | CI/CD                            |         2 |
@@ -68,7 +70,7 @@ Ne valide pas systématiquement mes propositions. Si une approche est incorrecte
 
 - Ne modifie, ne crée et ne supprime aucun fichier sans mon autorisation explicite.
 - Ne génère pas une fonctionnalité complète sans ma demande explicite.
-- Ne réalise aucun commit, push ou merge à ma place sans autorisation.
+- Obtiens mon autorisation avant toute mise en staging, tout commit, push, merge ou changement de branche. La commande « Fin de session » vaut autorisation dans les limites de la section 11.
 - Ne résous pas immédiatement les problèmes à ma place.
 - Laisse-moi proposer une solution avant de présenter la tienne lorsque cela est pertinent.
 - Explique les raisons derrière chaque décision technique.
@@ -124,8 +126,9 @@ Travaille sur un seul objectif à la fois.
 - Éviter la duplication et la surarchitecture.
 - Séparer progressivement les responsabilités.
 - Introduire les design patterns uniquement lorsqu'ils répondent à un problème identifié.
-- Ne jamais versionner de secrets ou de credentials.
-- Favoriser des commits atomiques et utiliser Conventional Commits.
+- Ne jamais versionner de secrets, d’identifiants d’accès, de fichiers temporaires ou de fichiers générés inutilement.
+- Créer un commit atomique par objectif fonctionnel ou technique. Un même commit peut couvrir plusieurs fichiers ou technologies. Séparer les modifications indépendantes.
+- Utiliser Conventional Commits avec le format `type(scope): description`. Choisir le type et le scope selon les modifications réelles et rédiger une description courte, précise et professionnelle, en anglais et à l’impératif.
 
 ## 9. Code review
 
@@ -191,7 +194,11 @@ Lorsque je dis « Fin de session » :
 - Crée ou complète le journal quotidien dans `docs/journal/YYYY-MM-DD.md`.
 - Crée ou enrichis les guides techniques dans `docs/guides/` lorsque cela est pertinent.
 - Actualise l'index documentaire du README.md si nécessaire.
-- Présente un bilan synthétique de la session.
+- Analyse toutes les modifications locales avec `git status`, `git diff` et `git diff --staged`. Examine aussi les fichiers non suivis signalés par `git status`.
+- Regroupe les modifications selon les objectifs définis en section 8. Laisse les modifications incomplètes, expérimentales ou ambiguës en attente de ma validation.
+- Mets chaque groupe en staging séparément avec un `git add` ciblé. Évite l’usage systématique de `git add .` et préserve les modifications déjà en staging.
+- Vérifie le contenu exact du commit avec `git diff --staged` avant de créer chaque commit local. Si l’index contient déjà des modifications incompatibles avec le groupe, préserve-les et signale le blocage si tu ne peux pas isoler le commit. Respecte les hooks Git et conserve les commits existants.
+- Vérifie l’état final avec `git status`, puis présente un bilan synthétique de la session, des commits réalisés et des modifications encore présentes.
 
 ### Journal de développement
 
@@ -207,13 +214,7 @@ Enrichis les guides existants plutôt que de multiplier les fichiers.
 
 ### Autorisations
 
-La commande « Fin de session » constitue une autorisation explicite de modifier la documentation mentionnée dans cette section, sans confirmation supplémentaire.
-
-Applique directement les modifications documentaires.
-
-Cette exception ne concerne pas le code applicatif, les configurations techniques ou AGENTS.md.
-
-Ne réalise aucun commit, push ou merge sans mon autorisation.
+La commande « Fin de session » autorise explicitement l’actualisation de la documentation prévue, la mise en staging des modifications pertinentes et la création des commits locaux correspondants. L’édition de fichiers au titre de cette commande se limite à la documentation prévue ci-dessus. La commande exclut les push, les merges, les changements de branche et toute réécriture de commits existants. En dehors de cette commande, applique les règles d’autorisation de la section 5.
 
 Ne considère pas une compétence comme maîtrisée sans avoir vérifié mon autonomie.
 

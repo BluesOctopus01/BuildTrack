@@ -1,8 +1,8 @@
 # BuildTrack
 
-BuildTrack est un projet pédagogique d’application de gestion et de suivi de chantiers. Son objectif est de développer les compétences nécessaires pour rejoindre une entreprise en 2027 comme développeur full stack junior, avec une spécialisation backend en C# et .NET.
+BuildTrack est un projet personnel et académique indépendant, sans affiliation avec Thomas & Piron ICT. L’application porte sur la gestion et le suivi de chantiers. Son objectif est de développer les compétences nécessaires pour rejoindre une entreprise en 2027 comme développeur full stack junior, avec une spécialisation backend en C# et .NET.
 
-La stack s’inspire d’échanges avec un professionnel du secteur. Les technologies seront introduites au fur et à mesure des besoins du projet.
+Le projet sert aussi de préparation au stage en développement backend chez Thomas & Piron ICT en février 2027.
 
 ## Fonctionnalités prévues
 
@@ -21,18 +21,23 @@ Pour vérifier que le SDK attendu est disponible, lance cette commande depuis la
 dotnet --version
 ```
 
-## Stack cible
+## Stack technique
 
-| Domaine                | Technologies et approches                   |
-| ---------------------- | ------------------------------------------- |
-| Backend                | C#, .NET 10, ASP.NET Core Web API           |
-| Persistance            | Entity Framework Core, Microsoft SQL Server |
-| Architecture           | Clean Architecture, DDD léger               |
-| Frontend               | React, TypeScript                           |
-| Tests                  | xUnit                                       |
-| Versionnement et CI/CD | Git, GitHub, Azure DevOps                   |
+| Domaine | Technologies et approches |
+| --- | --- |
+| Frontend | Angular, TypeScript |
+| Backend | ASP.NET Core Web API, .NET 10 |
+| Accès aux données | Dapper et repositories |
+| Base de données | Microsoft SQL Server |
+| Architecture backend | Clean Architecture avec API, Core et Infrastructure, Light DDD lorsque pertinent |
+| Versionnement | Git et GitHub |
+| CI/CD | Azure DevOps dans une phase ultérieure |
+
+BuildTrack utilise la syntaxe Angular `@if`, `@for` et `@switch`, les services Angular pour gérer l’état et `HttpClient` pour appeler l’API. Les contraintes académiques excluent Entity Framework Core, NgRx et Redux. L’étude d’Entity Framework Core relève de la préparation au stage. BuildTrack utilise une seule application Angular.
 
 ## Démarche de développement
+
+Après l’analyse métier et les maquettes, chaque fonctionnalité commence dans Angular avec des données fictives fournies par des services. L’intégration progressive avec l’API C# et SQL Server commence dès la première fonctionnalité pour travailler le backend avant le stage.
 
 Chaque ticket part d’un besoin métier et de critères d’acceptation. L’approche est discutée avant l’implémentation, puis les tests et la revue de code servent à vérifier le résultat.
 
