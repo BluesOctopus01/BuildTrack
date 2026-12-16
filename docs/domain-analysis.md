@@ -237,6 +237,7 @@ Une équipe a exactement un chef, qui peut diriger plusieurs équipes. Une équi
 - Seul un employé actif ayant le rôle `TeamLeader` peut être désigné comme chef d’équipe.
 - Seul un employé actif ayant le rôle `Worker` peut être ajouté comme ouvrier à une équipe. Un ouvrier ne peut appartenir qu’à une seule équipe à la fois.
 - La désactivation d’un employé conserve son lien avec l’équipe. Si le chef est inactif, il doit être remplacé avant toute nouvelle affectation de l’équipe.
+- Un employé qui dirige une ou plusieurs équipes ne peut quitter le rôle TeamLeader qu’après avoir été remplacé dans chacune de ces équipes.
 
 ### Affectation des équipes aux chantiers
 
