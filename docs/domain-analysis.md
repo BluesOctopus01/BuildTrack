@@ -292,4 +292,109 @@ le rôle de l'utilisateur seront définies dans une version ultérieure.
 
 ## 7. Diagramme de classes (V0)
 
+Les relations et cardinalités sont présentées dans la section 5.
+
+### Client
+
+```mermaid
+classDiagram
+    class Client {
+        -int _id
+        -string _lastName
+        -string _firstName
+        -string _phoneNumber
+        -string _email
+        -string? _company
+        -string? _note
+        +UpdateNote(note : string) void
+    }
+```
+
+### Employee
+
+```mermaid
+classDiagram
+    class Employee {
+        -int _id
+        -string _lastName
+        -string _firstName
+        -string _phoneNumber
+        -string _mail
+        -EmployeeRole _role
+        -Team? _team
+        -bool _isActive
+        +AssignRole(_role : EmployeeRole) void
+        +AddTeam(team : Team) void
+        +RemoveTeam() void
+        +Deactivate() void
+    }
+```
+
+### Team
+
+```mermaid
+classDiagram
+    class Team {
+        -int _id
+        -string _name
+        -Employee _teamLeader
+        -bool _isActive
+        +ChangeTeamLeader(teamLeader : Employee) void
+        +Deactivate() void
+    }
+```
+
+### ConstructionSite
+
+```mermaid
+classDiagram
+    class ConstructionSite {
+        -int _id
+        -string _name
+        -string? _note
+        -ConstructionSiteStatus _status
+        -DateOnly? _plannedStartDate
+        -DateOnly? _actualStartDate
+        -DateOnly? _plannedEndDate
+        -DateOnly? _actualEndDate
+        -List~Team~? _teams
+        -Employee? _siteManager
+        -Client? _client
+        -string? _location
+        +UpdateNote(note : string) void
+        +AssignTeam(team: Team) void
+        +RemoveTeam(team: Team) void
+        +AssignClient(client: Client) void
+        +AssignSiteManager(siteManager : Employee) void
+        +UpdateLocation(location : string) void
+        +SetPlannedStartDate(plannedStartDate : DateOnly) void
+        +SetPlannedEndDate(plannedEndDate : DateOnly) void
+        +Start(actualStartDate : DateOnly) void
+        +Complete(actualEndDate : DateOnly) void
+        +Schedule() void
+        +bool /isStartDelayed
+        +bool /isEndDelayed
+    }
+```
+
+### Enumerate
+
+```mermaid
+classDiagram
+    class EmployeeRole {
+        <<enumeration>>
+        SiteManager
+        TeamLeader
+        Worker
+    }
+
+    class ConstructionSiteStatus {
+        <<enumeration>>
+        Pending
+        InProgress
+        Completed
+        Draft
+    }
+```
+
 ## 8. Scénarios de tests (V0)
