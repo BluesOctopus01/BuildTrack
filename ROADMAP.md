@@ -210,8 +210,8 @@ Objectif : vérifier la capacité à travailler comme développeur junior avec u
 
 - Phase actuelle : Phase 1.
 - Prochaine phase : Phase 2.
-- Dernier avancement : périmètre académique V0 documenté et propositions ajoutées pour les équipes, leurs affectations et le tableau de bord dans [l’analyse métier](docs/domain-analysis.md).
-- Prochaine tâche : valider les propositions sur les équipes et le tableau de bord, puis compléter le diagramme de classes et les scénarios de tests V0.
+- Dernier avancement : diagramme de classes V0 documenté par classe dans [l’analyse métier](docs/domain-analysis.md). Les règles des équipes et du tableau de bord ont été validées lors de la session précédente.
+- Prochaine tâche : vérifier le rendu Mermaid et aligner la collection des équipes sur la liste vide prévue, puis écrire les scénarios de tests V0 en commençant par la programmation d’un chantier.
 - Points à confirmer : ajout de `CreatedAt` et suppression manuelle des brouillons sans expiration automatique.
 
 ## Gestion de la roadmap
