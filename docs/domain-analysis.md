@@ -357,7 +357,7 @@ classDiagram
         -DateOnly? _actualStartDate
         -DateOnly? _plannedEndDate
         -DateOnly? _actualEndDate
-        -List~Team~? _teams
+        -List~Team~ _teams
         -Employee? _siteManager
         -Client? _client
         -string? _location
