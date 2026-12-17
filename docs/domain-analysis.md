@@ -398,3 +398,63 @@ classDiagram
 ```
 
 ## 8. Scénarios de tests (V0)
+
+### Refuser la programmation sans client
+
+- **Étant donné** un chantier `Draft` nommé « Rénovation de toiture », avec un lieu renseigné, un chef de chantier actif ayant le rôle `SiteManager` et des dates prévues cohérentes. Aucun client ne lui est affecté.
+- **Quand** on appelle `Schedule()`.
+- **Alors** la programmation est refusée et le chantier reste `Draft`.
+
+### Programmer un brouillon sans équipe
+
+- **Étant donné** un chantier `Draft` avec un nom, un client, un lieu, un chef de chantier actif ayant le rôle `SiteManager`, des dates prévues cohérentes et aucune équipe affectée.
+- **Quand** on appelle `Schedule()`.
+- **Alors** le chantier passe à `Pending` et sa liste d’équipes reste vide.
+
+### Refuser une date de fin prévue antérieure au début prévu
+
+- **Étant donné** un chantier `Draft` dont le début prévu est le 15 juin et dont la fin prévue est le 20 juin.
+- **Quand** on tente de modifier la fin prévue au 14 juin.
+- **Alors** la modification est refusée et la fin prévue reste fixée au 20 juin.
+
+### Démarrer un chantier programmé
+
+- **Étant donné** un chantier `Pending` dont le chef de chantier est actif.
+- **Quand** on appelle `Start()` avec la date du jour.
+- **Alors** le chantier passe à `InProgress` et la date du jour est enregistrée comme début réel.
+
+### Refuser le démarrage avec un chef de chantier inactif
+
+- **Étant donné** un chantier `Pending` dont le chef de chantier a été désactivé après la programmation.
+- **Quand** on appelle `Start()` avec la date du jour.
+- **Alors** le démarrage est refusé, le chantier reste `Pending` et son début réel reste vide.
+
+### Clôturer un chantier en cours
+
+- **Étant donné** un chantier `InProgress` qui a réellement démarré hier.
+- **Quand** on appelle `Complete()` avec la date du jour.
+- **Alors** le chantier passe à `Completed` et la date du jour est enregistrée comme fin réelle.
+
+### Refuser la clôture avant le démarrage
+
+- **Étant donné** un chantier `Pending`.
+- **Quand** on appelle `Complete()` avec la date du jour.
+- **Alors** la clôture est refusée, le chantier reste `Pending` et sa fin réelle reste vide.
+
+### Affecter une équipe active à un chantier programmé
+
+- **Étant donné** un chantier `Pending` sans équipe affectée et une équipe active dont le chef est actif.
+- **Quand** on appelle `AssignTeam()` avec cette équipe.
+- **Alors** la liste des équipes du chantier contient cette équipe.
+
+### Refuser une affectation en double
+
+- **Étant donné** un chantier `Pending` auquel une équipe active ayant un chef actif est déjà affectée.
+- **Quand** on appelle de nouveau `AssignTeam()` avec cette même équipe.
+- **Alors** la seconde affectation est refusée et l’équipe figure une seule fois dans la liste.
+
+### Afficher un chantier qui cumule deux retards
+
+- **Étant donné** un chantier `Pending` qui a dépassé hier sa date de fin prévue et dont la date de début prévue est également passée.
+- **Quand** on consulte la liste des chantiers en retard dans le tableau de bord.
+- **Alors** le chantier apparaît une seule fois, avec les deux indicateurs de retard, au démarrage et à la livraison.
