@@ -49,3 +49,4 @@ Le code utilise des noms explicites en anglais. Les commits suivent Conventional
 - [AGENTS.md](AGENTS.md) décrit le cadre pédagogique, les règles de revue de code et le déroulement des sessions.
 - Le [journal de développement](docs/journal/) retrace les réalisations et les apprentissages par session.
 - L’[analyse métier](docs/domain-analysis.md) présente le périmètre par acteur et par version, puis détaille la V0.
+- La [conception UI/UX](docs/ux-ui-design.md) recense les écrans de la V0 et accueillera les parcours utilisateur et les maquettes.

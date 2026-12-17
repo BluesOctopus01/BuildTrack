@@ -64,7 +64,8 @@ Objectif : disposer d'un environnement de développement opérationnel.
 
 - [x] Analyser le besoin et définir les statuts et règles métier des chantiers.
 - [ ] Valider les propositions de l’analyse métier, notamment sur les équipes et le tableau de bord.
-- [ ] Compléter le diagramme de classes et les scénarios de tests V0.
+- [x] Compléter le diagramme de classes et les scénarios de tests V0.
+- [x] Dresser l’inventaire des écrans V0.
 - [ ] Créer les wireframes et les mockups des parcours V0.
 
 **Livrable** — Des parcours et règles métier prêts à être implémentés.
@@ -210,9 +211,9 @@ Objectif : vérifier la capacité à travailler comme développeur junior avec u
 
 - Phase actuelle : Phase 1.
 - Prochaine phase : Phase 2.
-- Dernier avancement : diagramme de classes V0 documenté par classe dans [l’analyse métier](docs/domain-analysis.md). Les règles des équipes et du tableau de bord ont été validées lors de la session précédente.
-- Prochaine tâche : vérifier le rendu Mermaid et aligner la collection des équipes sur la liste vide prévue, puis écrire les scénarios de tests V0 en commençant par la programmation d’un chantier.
-- Points à confirmer : ajout de `CreatedAt` et suppression manuelle des brouillons sans expiration automatique.
+- Dernier avancement : la collection d’équipes du diagramme reflète la liste vide prévue, dix scénarios de tests sont documentés dans [l’analyse métier](docs/domain-analysis.md) et l’[inventaire des écrans](docs/ux-ui-design.md) est terminé.
+- Prochaine tâche : décrire le parcours d’ajout d’un client, du bouton Ajouter un client jusqu’à l’écran affiché après l’enregistrement, puis dessiner son premier wireframe.
+- Points à vérifier ou à confirmer : rendu Mermaid, ajout de `CreatedAt` et suppression manuelle des brouillons sans expiration automatique. Les règles des équipes et du tableau de bord ont été validées lors d’une session précédente.
 
 ## Gestion de la roadmap
 
