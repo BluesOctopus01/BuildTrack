@@ -66,6 +66,7 @@ Objectif : disposer d'un environnement de développement opérationnel.
 - [ ] Valider les propositions de l’analyse métier, notamment sur les équipes et le tableau de bord.
 - [x] Compléter le diagramme de classes et les scénarios de tests V0.
 - [x] Dresser l’inventaire des écrans V0.
+- [x] Décrire les parcours utilisateur de la V0.
 - [ ] Créer les wireframes et les mockups des parcours V0.
 
 **Livrable** — Des parcours et règles métier prêts à être implémentés.
@@ -211,9 +212,9 @@ Objectif : vérifier la capacité à travailler comme développeur junior avec u
 
 - Phase actuelle : Phase 1.
 - Prochaine phase : Phase 2.
-- Dernier avancement : la collection d’équipes du diagramme reflète la liste vide prévue, dix scénarios de tests sont documentés dans [l’analyse métier](docs/domain-analysis.md) et l’[inventaire des écrans](docs/ux-ui-design.md) est terminé.
-- Prochaine tâche : décrire le parcours d’ajout d’un client, du bouton Ajouter un client jusqu’à l’écran affiché après l’enregistrement, puis dessiner son premier wireframe.
-- Points à vérifier ou à confirmer : rendu Mermaid, ajout de `CreatedAt` et suppression manuelle des brouillons sans expiration automatique. Les règles des équipes et du tableau de bord ont été validées lors d’une session précédente.
+- Dernier avancement : 33 parcours sont documentés dans la [conception UI/UX](docs/ux-ui-design.md). Les alertes de remplacement d’un chef de chantier ou d’équipe sont définies dans l’[analyse métier](docs/domain-analysis.md).
+- Prochaine tâche : dessiner le wireframe d’ajout d’un client, de la liste à la fiche créée en passant par le formulaire et le cas d’un champ obligatoire manquant.
+- Points à vérifier ou à confirmer : rendu Mermaid, ajout de `CreatedAt`, suppression manuelle des brouillons et désactivation automatique d’une équipe après dépassement du délai de remplacement.
 
 ## Gestion de la roadmap
 

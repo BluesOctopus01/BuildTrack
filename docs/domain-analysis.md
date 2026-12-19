@@ -44,6 +44,7 @@ La gestion des tâches de chantier reste en réserve.
 - `V0` Créer, consulter et modifier une équipe (proposition à valider pour cet acteur)
 - `V0` Gérer la composition et désactiver une équipe (proposition à valider pour cet acteur)
 - `V0` Désactiver un employé
+- `V0` Repérer les équipes qui nécessitent un nouveau chef d’équipe
 - `V0` Identifier les chantiers nécessitant un nouveau chef de chantier
 - `V2` Gérer les rendez vous avec le client
 - `TBD` Contacter facilement les différents acteur lié au chantier (Client, chef de chantier, chef d'équipe, ouvrier)
@@ -99,6 +100,7 @@ La gestion des tâches de chantier reste en réserve.
 
 - `EmployeeRole` représente les rôles au sein de l’entreprise (`SiteManager`, `TeamLeader`, `Worker`).
 - `ConstructionSiteStatus` représente le statut actuel du chantier (`Pending`, `InProgress`, `Completed`,`Draft`).
+- `ReplacementAlertStatus` représente le statut d’alerte calculé pour un chantier ou une équipe.
 
 ## 4. Propriétés et types (V0)
 
@@ -176,6 +178,13 @@ Proposition à confirmer pour la V0. Ajouter `CreatedAt` de type `DateTimeOffset
 | `Completed`  | Terminé     |
 | `Draft`      | Brouillon   |
 
+### ReplacementAlertStatus
+
+| Propriété              | Description                                            |
+| ---------------------- | ------------------------------------------------------ |
+| `SiteManagerToReplace` | Un chantier non terminé a un chef de chantier inactif. |
+| `TeamLeaderToReplace`  | Une équipe active a un chef d’équipe inactif.          |
+
 ## 5. Relations et cardinalités (V0)
 
 ```mermaid
@@ -215,15 +224,23 @@ Une équipe a exactement un chef, qui peut diriger plusieurs équipes. Une équi
 
 ### Tableau de bord
 
+- Afficher les alertes « Chef de chantier à remplacer » et « Chef d’équipe à remplacer », leur date limite et un lien vers la fiche concernée. Signaler les alertes dont le délai est dépassé.
 - Afficher le nombre de chantiers par statut.
 - Lister les chantiers signalés par `IsStartDelayed` ou `IsEndDelayed`. Afficher chaque chantier une seule fois et indiquer les deux types de retard lorsqu’ils sont présents.
 - Inclure les retards constatés après le démarrage ou la livraison en appliquant les règles de gestion des retards.
+
+### Alertes de remplacement
+
+- La désactivation du chef déclenche une alerte pour chaque chantier non terminé ou équipe active dont il est responsable.
+- L’entrepreneur dispose de sept jours calendaires à compter de la date de désactivation pour affecter un remplaçant actif ayant le rôle requis. La date de désactivation doit être conservée pour calculer l’échéance.
+- L’alerte disparaît lorsque le chef est remplacé, ou lorsque le chantier est terminé ou l’équipe désactivée. Si l’échéance est dépassée et que l’alerte est toujours ouverte, elle reste visible avec la mention « Délai dépassé ».
+- Dès la désactivation du chef, le chantier concerné ne peut pas être démarré et l’équipe concernée ne peut recevoir aucune nouvelle affectation. Les affectations existantes sont conservées.
 
 ### Gestion des employés
 
 - Seul un employé actif ayant le rôle SiteManager
   peut être affecté comme chef de chantier.
-- Un employé peut être désactivé à tout moment.
+- Un employé peut être désactivé à tout moment, même s’il dirige une ou plusieurs équipes.
 - Tout chantier non terminé dont le responsable est
   inactif nécessite un nouveau chef de chantier.
 - Un chantier ne peut pas être démarré si son
@@ -236,7 +253,8 @@ Une équipe a exactement un chef, qui peut diriger plusieurs équipes. Une équi
 - Une équipe a un nom et un chef dès sa création. Elle peut être créée sans ouvrier.
 - Seul un employé actif ayant le rôle `TeamLeader` peut être désigné comme chef d’équipe.
 - Seul un employé actif ayant le rôle `Worker` peut être ajouté comme ouvrier à une équipe. Un ouvrier ne peut appartenir qu’à une seule équipe à la fois.
-- La désactivation d’un employé conserve son lien avec l’équipe. Si le chef est inactif, il doit être remplacé avant toute nouvelle affectation de l’équipe.
+- La désactivation d’un employé conserve son lien avec l’équipe. Une équipe active dont le chef devient inactif reste active et conserve ses affectations existantes. Toute nouvelle affectation à un chantier est bloquée jusqu’au remplacement du chef par un employé actif.
+- L’entrepreneur peut remplacer le chef ou désactiver manuellement l’équipe depuis sa fiche. La désactivation automatique après sept jours reste une proposition à valider.
 - Un employé qui dirige une ou plusieurs équipes ne peut quitter le rôle TeamLeader qu’après avoir été remplacé dans chacune de ces équipes.
 
 ### Affectation des équipes aux chantiers
