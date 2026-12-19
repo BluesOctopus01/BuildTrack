@@ -198,7 +198,9 @@ Lorsque je dis « Fin de session » :
 - Regroupe les modifications selon les objectifs définis en section 8. Laisse les modifications incomplètes, expérimentales ou ambiguës en attente de ma validation.
 - Mets chaque groupe en staging séparément avec un `git add` ciblé. Évite l’usage systématique de `git add .` et préserve les modifications déjà en staging.
 - Vérifie le contenu exact du commit avec `git diff --staged` avant de créer chaque commit local. Si l’index contient déjà des modifications incompatibles avec le groupe, préserve-les et signale le blocage si tu ne peux pas isoler le commit. Respecte les hooks Git et conserve les commits existants.
-- Vérifie l’état final avec `git status`, puis présente un bilan synthétique de la session, des commits réalisés et des modifications encore présentes.
+- Vérifie la branche cible et examine les commits et le diff complet de la branche de travail par rapport à cette cible. Si la cible est ambiguë, demande une clarification avant le push ou la mise à jour de la Pull Request.
+- Pousse la branche de travail vers son dépôt distant, puis ouvre la Pull Request ou mets à jour celle qui existe déjà pour cette branche et cette cible. Remplis le modèle à partir du diff complet et indique les vérifications réellement effectuées. Si la branche courante est la branche cible, signale le blocage.
+- Vérifie l’état final avec `git status`, puis présente un bilan synthétique de la session, des commits réalisés et des modifications encore présentes. Indique le lien de la Pull Request et l’état des vérifications disponibles.
 
 ### Journal de développement
 
@@ -214,7 +216,7 @@ Enrichis les guides existants plutôt que de multiplier les fichiers.
 
 ### Autorisations
 
-La commande « Fin de session » autorise explicitement l’actualisation de la documentation prévue, la mise en staging des modifications pertinentes et la création des commits locaux correspondants. L’édition de fichiers au titre de cette commande se limite à la documentation prévue ci-dessus. La commande exclut les push, les merges, les changements de branche et toute réécriture de commits existants. En dehors de cette commande, applique les règles d’autorisation de la section 5.
+La commande « Fin de session » autorise explicitement l’actualisation de la documentation prévue, la mise en staging des modifications pertinentes, la création des commits locaux correspondants, le push de la branche de travail et la création ou la mise à jour de sa Pull Request. L’édition de fichiers au titre de cette commande se limite à la documentation prévue ci-dessus. La validation et le merge de la Pull Request me reviennent. Tout changement de branche et toute réécriture de commits existants requièrent mon autorisation explicite. En dehors de cette commande, applique les règles d’autorisation de la section 5.
 
 Ne considère pas une compétence comme maîtrisée sans avoir vérifié mon autonomie.
 
