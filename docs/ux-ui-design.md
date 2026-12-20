@@ -2,17 +2,17 @@
 
 ## 1. Inventaire des écrans
 
-| Écran               | Objectif                          | Fonctionnalités associées                                                                                                                                       |
-| ------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Fiche chantier      | Consulter et gérer un chantier    | Afficher les détails et les jours restants, modifier le chantier, associer un client, affecter ou remplacer le chef de chantier, affecter ou retirer des équipes. Programmer, démarrer ou clôturer le chantier. Supprimer un brouillon (à confirmer). |
-| Liste des chantiers | Retrouver un chantier             | Consulter la liste, rechercher par nom, filtrer par statut, par retard ou par chef de chantier à remplacer, ouvrir une fiche et créer un chantier. |
-| Fiche client        | Consulter et gérer un client      | Afficher les détails et modifier le client.                                                                                                                     |
-| Liste des clients   | Retrouver ou ajouter un client    | Consulter la liste, rechercher par nom ou société, ouvrir une fiche client et lancer l’ajout d’un client. |
-| Fiche employé       | Consulter et gérer un employé     | Afficher les détails, modifier ou désactiver l’employé. |
-| Liste des employés  | Retrouver ou ajouter un employé   | Consulter la liste, ouvrir la fiche d’un employé et lancer la création d’un employé.                                                                            |
-| Fiche équipe        | Consulter et gérer une équipe     | Afficher les détails, modifier ou désactiver l’équipe et gérer sa composition. Remplacer le chef d’équipe, ajouter ou retirer des ouvriers.                     |
-| Liste des équipes   | Retrouver ou ajouter une équipe   | Consulter la liste, ouvrir la fiche d’une équipe et lancer la création d’une équipe.                                                                            |
-| Tableau de bord     | Suivre les chantiers et les remplacements à traiter | Afficher le nombre de chantiers par statut, lister chaque chantier en retard une seule fois avec le ou les types de retard, signaler les chefs de chantier et d’équipe à remplacer avec l’échéance et donner accès aux fiches concernées. |
+| Écran               | Objectif                                            | Fonctionnalités associées                                                                                                                                                                                                                             |
+| ------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fiche chantier      | Consulter et gérer un chantier                      | Afficher les détails et les jours restants, modifier le chantier, associer un client, affecter ou remplacer le chef de chantier, affecter ou retirer des équipes. Programmer, démarrer ou clôturer le chantier. Supprimer un brouillon (à confirmer). |
+| Liste des chantiers | Retrouver un chantier                               | Consulter la liste, rechercher par nom, filtrer par statut, par retard ou par chef de chantier à remplacer, ouvrir une fiche et créer un chantier.                                                                                                    |
+| Fiche client        | Consulter et gérer un client                        | Afficher les détails et modifier le client.                                                                                                                                                                                                           |
+| Liste des clients   | Retrouver ou ajouter un client                      | Consulter la liste, rechercher par nom ou société, ouvrir une fiche client et lancer l’ajout d’un client.                                                                                                                                             |
+| Fiche employé       | Consulter et gérer un employé                       | Afficher les détails, modifier ou désactiver l’employé.                                                                                                                                                                                               |
+| Liste des employés  | Retrouver ou ajouter un employé                     | Consulter la liste, ouvrir la fiche d’un employé et lancer la création d’un employé.                                                                                                                                                                  |
+| Fiche équipe        | Consulter et gérer une équipe                       | Afficher les détails, modifier ou désactiver l’équipe et gérer sa composition. Remplacer le chef d’équipe, ajouter ou retirer des ouvriers.                                                                                                           |
+| Liste des équipes   | Retrouver ou ajouter une équipe                     | Consulter la liste, ouvrir la fiche d’une équipe et lancer la création d’une équipe.                                                                                                                                                                  |
+| Tableau de bord     | Suivre les chantiers et les remplacements à traiter | Afficher le nombre de chantiers par statut, lister chaque chantier en retard une seule fois avec le ou les types de retard, signaler les chefs de chantier et d’équipe à remplacer avec l’échéance et donner accès aux fiches concernées.             |
 
 ## 2. Parcours utilisateur
 
@@ -286,6 +286,10 @@ Parcours proposé, à confirmer pour la V0.
 3. Affecter un chef de chantier actif. L’alerte disparaît après l’enregistrement.
 
 ## 3. Wireframes
+
+### Liste des clients
+
+![Wireframe de la liste des clients](./assets/Clients%20-%20liste.png)
 
 ## 4. Mockups
 

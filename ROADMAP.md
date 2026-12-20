@@ -67,6 +67,7 @@ Objectif : disposer d'un environnement de développement opérationnel.
 - [x] Compléter le diagramme de classes et les scénarios de tests V0.
 - [x] Dresser l’inventaire des écrans V0.
 - [x] Décrire les parcours utilisateur de la V0.
+- [x] Dessiner le wireframe de la liste des clients.
 - [ ] Créer les wireframes et les mockups des parcours V0.
 
 **Livrable** — Des parcours et règles métier prêts à être implémentés.
@@ -212,8 +213,8 @@ Objectif : vérifier la capacité à travailler comme développeur junior avec u
 
 - Phase actuelle : Phase 1.
 - Prochaine phase : Phase 2.
-- Dernier avancement : 33 parcours sont documentés dans la [conception UI/UX](docs/ux-ui-design.md). Les alertes de remplacement d’un chef de chantier ou d’équipe sont définies dans l’[analyse métier](docs/domain-analysis.md).
-- Prochaine tâche : dessiner le wireframe d’ajout d’un client, de la liste à la fiche créée en passant par le formulaire et le cas d’un champ obligatoire manquant.
+- Dernier avancement : le wireframe de la liste des clients est intégré à la [conception UI/UX](docs/ux-ui-design.md#liste-des-clients).
+- Prochaine tâche : compléter le wireframe d’ajout d’un client avec le formulaire ouvert, le cas d’un champ obligatoire manquant et la fiche du client créé.
 - Points à vérifier ou à confirmer : rendu Mermaid, ajout de `CreatedAt`, suppression manuelle des brouillons et désactivation automatique d’une équipe après dépassement du délai de remplacement.
 
 ## Gestion de la roadmap

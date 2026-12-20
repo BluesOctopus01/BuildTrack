@@ -127,7 +127,8 @@ Travaille sur un seul objectif à la fois.
 - Séparer progressivement les responsabilités.
 - Introduire les design patterns uniquement lorsqu'ils répondent à un problème identifié.
 - Ne jamais versionner de secrets, d’identifiants d’accès, de fichiers temporaires ou de fichiers générés inutilement.
-- Créer un commit atomique par objectif fonctionnel ou technique. Un même commit peut couvrir plusieurs fichiers ou technologies. Séparer les modifications indépendantes.
+- Créer un commit atomique par étape cohérente d’un objectif fonctionnel ou technique. Un objectif peut nécessiter plusieurs commits, et un même commit peut couvrir plusieurs fichiers ou technologies. Séparer les modifications indépendantes.
+- Poursuivre un même objectif sur sa branche de travail. Après fusion, partir de la branche cible à jour pour le prochain objectif, avec mon autorisation avant tout changement de branche.
 - Utiliser Conventional Commits avec le format `type(scope): description`. Choisir le type et le scope selon les modifications réelles et rédiger une description courte, précise et professionnelle, en anglais et à l’impératif.
 
 ## 9. Code review
@@ -199,8 +200,10 @@ Lorsque je dis « Fin de session » :
 - Mets chaque groupe en staging séparément avec un `git add` ciblé. Évite l’usage systématique de `git add .` et préserve les modifications déjà en staging.
 - Vérifie le contenu exact du commit avec `git diff --staged` avant de créer chaque commit local. Si l’index contient déjà des modifications incompatibles avec le groupe, préserve-les et signale le blocage si tu ne peux pas isoler le commit. Respecte les hooks Git et conserve les commits existants.
 - Vérifie la branche cible et examine les commits et le diff complet de la branche de travail par rapport à cette cible. Si la cible est ambiguë, demande une clarification avant le push ou la mise à jour de la Pull Request.
-- Pousse la branche de travail vers son dépôt distant, puis ouvre la Pull Request ou mets à jour celle qui existe déjà pour cette branche et cette cible. Remplis le modèle à partir du diff complet et indique les vérifications réellement effectuées. Si la branche courante est la branche cible, signale le blocage.
-- Vérifie l’état final avec `git status`, puis présente un bilan synthétique de la session, des commits réalisés et des modifications encore présentes. Indique le lien de la Pull Request et l’état des vérifications disponibles.
+- Pousse les commits de la branche de travail vers son dépôt distant, y compris si l’objectif demande plusieurs sessions. Si la branche courante est la branche cible, signale le blocage.
+- Ouvre une Pull Request par incrément fonctionnel ou technique implémenté et vérifié. Les travaux préparatoires, dont les wireframes, peuvent accompagner l’implémentation qu’ils servent. Ouvre une Pull Request uniquement documentaire ou une Pull Request anticipée en brouillon à ma demande.
+- Les pushes sur la même branche alimentent automatiquement une Pull Request existante. À l’ouverture, ou si sa description doit être actualisée, remplis le modèle à partir du diff complet et indique les vérifications réellement effectuées.
+- Vérifie l’état final avec `git status`, puis présente un bilan synthétique des commits, du push et des modifications encore présentes. Si une Pull Request existe, indique son lien et l’état des vérifications disponibles.
 
 ### Journal de développement
 
@@ -216,7 +219,7 @@ Enrichis les guides existants plutôt que de multiplier les fichiers.
 
 ### Autorisations
 
-La commande « Fin de session » autorise explicitement l’actualisation de la documentation prévue, la mise en staging des modifications pertinentes, la création des commits locaux correspondants, le push de la branche de travail et la création ou la mise à jour de sa Pull Request. L’édition de fichiers au titre de cette commande se limite à la documentation prévue ci-dessus. La validation et le merge de la Pull Request me reviennent. Tout changement de branche et toute réécriture de commits existants requièrent mon autorisation explicite. En dehors de cette commande, applique les règles d’autorisation de la section 5.
+La commande « Fin de session » autorise explicitement l’actualisation de la documentation prévue, la mise en staging des modifications pertinentes et la création puis le push des commits correspondants sur la branche de travail. Elle autorise l’ouverture d’une Pull Request pour un incrément implémenté et vérifié, ainsi que la mise à jour de sa description si nécessaire. Une Pull Request uniquement documentaire ou anticipée en brouillon exige ma demande explicite. L’édition de fichiers au titre de cette commande se limite à la documentation prévue ci-dessus. La validation et le merge de la Pull Request me reviennent. Tout changement de branche et toute réécriture de commits existants requièrent mon autorisation explicite. En dehors de cette commande, applique les règles d’autorisation de la section 5.
 
 Ne considère pas une compétence comme maîtrisée sans avoir vérifié mon autonomie.
 
