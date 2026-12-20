@@ -201,7 +201,8 @@ Lorsque je dis « Fin de session » :
 - Vérifie le contenu exact du commit avec `git diff --staged` avant de créer chaque commit local. Si l’index contient déjà des modifications incompatibles avec le groupe, préserve-les et signale le blocage si tu ne peux pas isoler le commit. Respecte les hooks Git et conserve les commits existants.
 - Vérifie la branche cible et examine les commits et le diff complet de la branche de travail par rapport à cette cible. Si la cible est ambiguë, demande une clarification avant le push ou la mise à jour de la Pull Request.
 - Pousse les commits de la branche de travail vers son dépôt distant, y compris si l’objectif demande plusieurs sessions. Si la branche courante est la branche cible, signale le blocage.
-- Ouvre une Pull Request quand l’objectif est prêt à être relu, ou plus tôt en brouillon à ma demande si je souhaite un retour. Les pushes sur la même branche alimentent automatiquement une Pull Request existante. À l’ouverture, ou si sa description doit être actualisée, remplis le modèle à partir du diff complet et indique les vérifications réellement effectuées.
+- Ouvre une Pull Request par incrément fonctionnel ou technique implémenté et vérifié. Les travaux préparatoires, dont les wireframes, peuvent accompagner l’implémentation qu’ils servent. Ouvre une Pull Request uniquement documentaire ou une Pull Request anticipée en brouillon à ma demande.
+- Les pushes sur la même branche alimentent automatiquement une Pull Request existante. À l’ouverture, ou si sa description doit être actualisée, remplis le modèle à partir du diff complet et indique les vérifications réellement effectuées.
 - Vérifie l’état final avec `git status`, puis présente un bilan synthétique des commits, du push et des modifications encore présentes. Si une Pull Request existe, indique son lien et l’état des vérifications disponibles.
 
 ### Journal de développement
@@ -218,7 +219,7 @@ Enrichis les guides existants plutôt que de multiplier les fichiers.
 
 ### Autorisations
 
-La commande « Fin de session » autorise explicitement l’actualisation de la documentation prévue, la mise en staging des modifications pertinentes et la création puis le push des commits correspondants sur la branche de travail. Elle autorise l’ouverture d’une Pull Request quand l’objectif est prêt à être relu et la mise à jour de sa description si nécessaire. L’ouverture anticipée en brouillon se fait à ma demande. L’édition de fichiers au titre de cette commande se limite à la documentation prévue ci-dessus. La validation et le merge de la Pull Request me reviennent. Tout changement de branche et toute réécriture de commits existants requièrent mon autorisation explicite. En dehors de cette commande, applique les règles d’autorisation de la section 5.
+La commande « Fin de session » autorise explicitement l’actualisation de la documentation prévue, la mise en staging des modifications pertinentes et la création puis le push des commits correspondants sur la branche de travail. Elle autorise l’ouverture d’une Pull Request pour un incrément implémenté et vérifié, ainsi que la mise à jour de sa description si nécessaire. Une Pull Request uniquement documentaire ou anticipée en brouillon exige ma demande explicite. L’édition de fichiers au titre de cette commande se limite à la documentation prévue ci-dessus. La validation et le merge de la Pull Request me reviennent. Tout changement de branche et toute réécriture de commits existants requièrent mon autorisation explicite. En dehors de cette commande, applique les règles d’autorisation de la section 5.
 
 Ne considère pas une compétence comme maîtrisée sans avoir vérifié mon autonomie.
 
