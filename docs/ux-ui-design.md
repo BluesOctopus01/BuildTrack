@@ -293,6 +293,8 @@ Parcours proposé, à confirmer pour la V0.
 
 ![Wireframe de la liste des chantiers](./assets/Chantiers%20-%20liste.png)
 ![Wireframe de la liste des clients](./assets/Clients%20-%20liste.png)
+![Wireframe de la liste des employés](./assets/Employés%20-%20liste.png)
+![Wireframe de la liste des équipes](./assets/Équipes%20-%20liste.png)
 
 ## 4. Mockups
 
