@@ -9,9 +9,9 @@
 | Fiche client        | Consulter et gérer un client                        | Afficher les détails et modifier le client.                                                                                                                                                                                                           |
 | Liste des clients   | Retrouver ou ajouter un client                      | Consulter la liste, rechercher par nom ou société, ouvrir une fiche client et lancer l’ajout d’un client.                                                                                                                                             |
 | Fiche employé       | Consulter et gérer un employé                       | Afficher les détails, modifier ou désactiver l’employé.                                                                                                                                                                                               |
-| Liste des employés  | Retrouver ou ajouter un employé                     | Consulter la liste, ouvrir la fiche d’un employé et lancer la création d’un employé.                                                                                                                                                                  |
+| Liste des employés  | Retrouver ou ajouter un employé                     | Consulter la liste, rechercher par nom ou prénom, filtrer par rôle ou par statut (actif ou inactif), ouvrir la fiche d’un employé et lancer la création d’un employé.                                                                                 |
 | Fiche équipe        | Consulter et gérer une équipe                       | Afficher les détails, modifier ou désactiver l’équipe et gérer sa composition. Remplacer le chef d’équipe, ajouter ou retirer des ouvriers.                                                                                                           |
-| Liste des équipes   | Retrouver ou ajouter une équipe                     | Consulter la liste, ouvrir la fiche d’une équipe et lancer la création d’une équipe.                                                                                                                                                                  |
+| Liste des équipes   | Retrouver ou ajouter une équipe                     | Consulter la liste, rechercher par nom d’équipe, filtrer par statut (active ou inactive), ouvrir la fiche d’une équipe et lancer la création d’une équipe.                                                                                            |
 | Tableau de bord     | Suivre les chantiers et les remplacements à traiter | Afficher le nombre de chantiers par statut, lister chaque chantier en retard une seule fois avec le ou les types de retard, signaler les chefs de chantier et d’équipe à remplacer avec l’échéance et donner accès aux fiches concernées.             |
 
 ## 2. Parcours utilisateur
@@ -175,7 +175,8 @@ Parcours proposé, à confirmer pour la V0.
 #### Consulter la liste des employés
 
 1. `[TDB]` Ouvrir la rubrique « Employés ».
-2. `[EMPLOYÉS]` Consulter la liste des employés.
+2. `[EMPLOYÉS]` Consulter la liste. Si nécessaire, rechercher un employé par nom ou prénom.
+3. Si nécessaire, filtrer la liste par rôle ou par statut (actif ou inactif).
 
 #### Créer un employé
 
@@ -188,7 +189,7 @@ Parcours proposé, à confirmer pour la V0.
 #### Consulter la fiche d’un employé
 
 1. `[TDB]` Ouvrir la rubrique « Employés ».
-2. `[EMPLOYÉS]` Sélectionner un employé.
+2. `[EMPLOYÉS]` Sélectionner un employé, après une recherche ou un filtrage si nécessaire.
 3. `[EMPLOYÉ]` Consulter ses coordonnées, son rôle et son statut actif ou inactif. Pour un ouvrier, consulter son équipe si elle est renseignée.
 
 #### Modifier les informations d’un employé
@@ -215,7 +216,8 @@ Parcours proposé, à confirmer pour la V0.
 #### Consulter la liste des équipes
 
 1. `[TDB]` Ouvrir la rubrique « Équipes ».
-2. `[ÉQUIPES]` Consulter la liste des équipes.
+2. `[ÉQUIPES]` Consulter la liste. Si nécessaire, rechercher une équipe par son nom.
+3. Si nécessaire, filtrer la liste par statut (active ou inactive).
 
 #### Créer une équipe
 
@@ -227,7 +229,7 @@ Parcours proposé, à confirmer pour la V0.
 
 #### Consulter la fiche d’une équipe
 
-1. `[ÉQUIPES]` Sélectionner une équipe pour ouvrir `[ÉQUIPE]`.
+1. `[ÉQUIPES]` Sélectionner une équipe pour ouvrir `[ÉQUIPE]`, après une recherche ou un filtrage si nécessaire.
 2. Consulter son nom, son statut actif ou inactif, son chef et la liste de ses ouvriers.
 
 #### Modifier les informations d’une équipe

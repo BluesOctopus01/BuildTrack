@@ -41,7 +41,9 @@ La gestion des tâches de chantier reste en réserve.
 - `V0` Consulter et modifier les données d'un client
 - `V0` Créer un employé
 - `V0` Consulter et modifier les données d’un employé
+- `V0` Rechercher un employé par nom ou prénom et filtrer la liste des employés par rôle ou par statut (actif ou inactif)
 - `V0` Créer, consulter et modifier une équipe (proposition à valider pour cet acteur)
+- `V0` Rechercher une équipe par nom d’équipe et filtrer la liste des équipes par statut (active ou inactive), dans le cadre de la consultation proposée pour cet acteur
 - `V0` Gérer la composition et désactiver une équipe (proposition à valider pour cet acteur)
 - `V0` Désactiver un employé
 - `V0` Repérer les équipes qui nécessitent un nouveau chef d’équipe
