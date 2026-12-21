@@ -291,6 +291,7 @@ Parcours proposé, à confirmer pour la V0.
 
 ### Liste des clients
 
+![Wireframe de la liste des chantiers](./assets/Chantiers%20-%20liste.png)
 ![Wireframe de la liste des clients](./assets/Clients%20-%20liste.png)
 
 ## 4. Mockups
